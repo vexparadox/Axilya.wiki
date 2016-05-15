@@ -11,4 +11,4 @@ It's included with the repo
 You'd never guess... it's in the repo.
 
 ### Setting up
-Make sure you have "make" installed, comes with Apple's development tools, user Terminal to CD to the base directory and enter the "make" command. The base framework will build and a blank window should appear.
+Make sure you have "make" installed, this comes with Apple's development tools, then use Terminal to CD to the base directory and enter the "make" command. The base framework will build and a blank window should appear.
