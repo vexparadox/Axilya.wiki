@@ -1,6 +1,6 @@
 In closedFrameworks there are several Types or pre-defined objects that will come in handy.
 
-You will have to "#include "CoreMain.h" if you've made you own files.
+You will have to `#include "CoreMain.h` if you've made you own files.
 
 1. [Maths](#maths)
 2. [Graphics](#graphics)
