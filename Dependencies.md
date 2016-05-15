@@ -10,5 +10,5 @@ It's included with the repo
 ### SOIL:
 You'd never guess... it's in the repo.
 
-### Setting up xCode
-For using xCode, just open the project. The project will build to the "bin" folder. Here there is a folder called "data", this is where it will look when loading or files.
+### Setting up
+Make sure you have "make" installed, comes with Apple's development tools, user Terminal to CD to the base directory and enter the "make" command. The base framework will build and a blank window should appear.
