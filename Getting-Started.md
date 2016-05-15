@@ -1,10 +1,10 @@
-Getting started is as easy as opening the xCode project. 
+Getting started is as easy as editing the files in the "gamesrc" directory. 
 
-You will be shown with three files, _main.cpp_, _Core.cpp_ and _Core.hpp_. Compiling a program now will show a blank white window.
+You will be shown with three files, _CoreMain.h_, _Core.cpp_ and _Core.hpp_. Compiling the program now will show a blank white window.
 ***
 
 
-_main.cpp_ is where you setup your window size, title and desired maximum framerate.
+_main.cpp_ (in the "cfsrc" directory) is where you setup your window size, title and desired maximum framerate.
 
     Runner(int width, int height, int frameRate, const char* title, new Core);`
 
