@@ -6,7 +6,7 @@ More will be added soon!
 
 # Scenes
 
-A Scene is a collection of entities and worlds. Worlds arn't currently implemented but Entities will be explained further on.
+A Scene is a collection of Entities and a World. Worlds arn't currently implemented but Entities will be explained further on.
 
 Inside of each Scene is an update and draw loop that goes as follows. The World will be updated, then Entities (this updates their Components). Then the World will be drawn and then the Entities.
 
