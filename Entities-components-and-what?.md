@@ -40,7 +40,7 @@ This is your class decleration. The constructor must pass an Entity* up to the b
     }
 
 The above will access the Component's owner, then the default made Transform component, then the position stored inside it and increase the x value by 5.
-`owner` is the Entity* that is passed in during the Components creation, this signifies the Entity that the Component belongs to. Components can store any data and have any methods you like, but only `update()` will be called by the Scene.
+`owner` is the `Entity*` that is passed in during the Components creation, this signifies the Entity that the Component belongs to. Components can store any data and have any methods you like, but only `update()` will be called by the Scene.
 
 To add a custom Component to an Entity can use:
 
