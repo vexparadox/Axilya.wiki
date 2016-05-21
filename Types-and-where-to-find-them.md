@@ -3,7 +3,6 @@ In closedFrameworks there are several Types or pre-defined objects that will com
 You will have to `#include "CoreMain.h` if you've made you own files.
 
 1. [Maths](#maths)
-2. [Graphics](#graphics)
 
 ***
 
@@ -17,7 +16,7 @@ Vectors are a type of container class that hold either 2 or 3 float values. They
 Vectors can be added, subtracted, multiplied and divided by eachother or floats. When using floats, it will apply the action to all the data stored in the Vector.
 ### 2D Vector
 The 2D Vector is used throughout closedFrameworks and is an incredibly useful tool when making games.
-	
+
 	Vector2D v;
 	Vector2D v(4, 5);
 
@@ -46,6 +45,7 @@ You can get the elapsed time and start a Timer using:
 	t.stop();
 
 Using `elapsedTime()` at different stages of the Timers life will return different values:
+
 * After `start()` will return from that start point to this point.
 * After `stop()` will return between start and stop points.
 * Before `start()` or after `reset()` will return 0.
@@ -57,6 +57,3 @@ Reseting the timer will remove all its stored time values and it will act as if 
 	float elapsed = t.elapsedTime();
 	t.stop();
 	t.reset();
-
-# Graphics
-
