@@ -42,6 +42,64 @@ This is your class decleration. The constructor must pass an Entity* up to the b
 The above will access the Component's owner, then the default made Transform component, then the position stored inside it and increase the x value by 5.
 `owner` is the Entity* that is passed in during the Components creation, this signifies the Entity that the Component belongs to. Components can store any data and have any methods you like, but only `update()` will be called by the Scene.
 
+## Pre-made Components
+
+### Transform
+
+This Component, as previously mentioned, is automatically attached to every Entity that is made. It contains the position and size of the Entity it is attached to.
+
+    Transform::getPos()
+    Transform::getSize()
+
+These two methods return `Math::Vector2D` objects.
+
+You can get access to the Transform from an Entity using:
+
+    Entity::getTransform();
+
+You don't need to worry about creating your own Transform objects.
+
+### RigidBody
+
+RigidBody is the Component that makes Entities really exist in the scene. They give Entities mass and apply physics to them, also if it has a Collider attached it will take that into consideration.
+
+To add a RigidBody to an Entity you can do the following:
+
+    Entity::addRigidBody(true);
+
+OR
+
+    Entity::addRigidBody(RigidBody* r);
+
+The RigidBody object takes a bool, this is simply whether gravity will be applied or not. You can change this after construction.
+
+    RigidBody::setGravity(bool g);
+
+You can get the RigidBody from an Entity using:
+
+    Entity::getRigidBody();
+
+RigidBodies also have methods that allow the user manipulate the object, this is reccomended in comparison to just changing Transform values.
+
+    RigidBody::addForce(float x, float y);
+    RigidBody::addForce(Math::Vector2D v);
+
+These will apply a velocity to the Entity whilst still applying physics.
+
+### Box Collider
+
+This is a Collider, it's used by RigidBody to check when the Entity moves but will also act as a barrier without.
+
+To add a Collider to an Entity do the following:
+
+    Entity::addCollider(Collider* c);
+
+Entities can only have one Collider at a time, to get the current Collider attached use:
+
+    Entity::getCollider();
+
+Colliders have no special methods, they are used by other Components.
+
 # Entities
 
 Entities is a broad and philosophical term that basically means `a thing`. Each of these things have other mini-things attached to them, these are called Components. Entities, at creation, only contain one simple Component called a Transform.
@@ -52,6 +110,6 @@ The Transform is automatically created for you when you make a new Entity.
 
 Right now `e`, our entity, doesn't belong to Scene yet so nothing will change when you compile.
 
-    s->addEntity(e);
+    Scene::addEntity(e);
 
 Trusting that you've added the Scene's update and draw to your loop you will now see a black rectangle on your screen!
