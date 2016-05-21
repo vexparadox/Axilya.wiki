@@ -23,7 +23,7 @@ They take no parameters.
 
 # Components
 
-A Component, by definition, is a part or element of a larger whole and in closedFrameworks they work in a similar way. Each Entity holds a set of Components that each do different things each update loop. Some are specific and preset like Transforms or RigidBody but it's easy to create your own!
+A Component, by definition, is a part or element of a larger whole and in closedFrameworks they work in a similar way. Each Entity holds a set of Components that each do different things each update loop. Some are preset and pre-defined like Transforms or RigidBody but it's easy to create your own!
 
 An example of creating your own can be seen in `exampleComponent` in the `/gamesrc/` directory. To define your own component you can set them up as follows:
 
