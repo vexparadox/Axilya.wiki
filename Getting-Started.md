@@ -9,7 +9,7 @@ You will be shown with two files and two folders. Compiling the program now will
 
 `CoreMain.H` is how you can hook into the code base of closedFrameworks, for basic use just include it in any custom files.
 
-`main.cpp` is where you setup your window size, title and desired maximum framerate(coming soon).
+`main.cpp` is where you setup your window size, title and desired maximum framerate (coming soon).
 
     Runner(int width, int height, int frameRate, const char* title, new Core);`
 

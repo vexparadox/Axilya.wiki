@@ -70,7 +70,7 @@ RigidBody is the Component that makes Entities really exist in the scene. They g
 
 To add a RigidBody to an Entity you can do the following:
 
-    Entity::addRigidBody(true);
+    Entity::addRigidBody(bool gravity);
 
 OR
 
