@@ -3,13 +3,13 @@ Getting started is as easy as editing the files in the "gamesrc" directory. You 
 You will be shown with two files and two folders. Compiling the program now will show a blank white window.
 ***
 
-_/myComponents/_ This is a placeholder folder for your custom components.
+`/myComponents/` This is a placeholder folder for your custom components.
 
-_/myCore/_ This is where your Core is, this controls your main game loop.
+`/myCore/` This is where your Core is, this controls your main game loop.
 
-_CoreMain.H_ is how you can hook into the code base of closedFrameworks, for basic use just include it in any custom files.
+`CoreMain.H` is how you can hook into the code base of closedFrameworks, for basic use just include it in any custom files.
 
-_main.cpp_ is where you setup your window size, title and desired maximum framerate(coming soon).
+`main.cpp` is where you setup your window size, title and desired maximum framerate(coming soon).
 
     Runner(int width, int height, int frameRate, const char* title, new Core);`
 
@@ -19,7 +19,7 @@ Use the that constructor template. Eg.
 
 ***
 
-_/myCore/Core.(hpp/cpp)_ is where the user can create variables and declare methods. Also included in here is the pre-made methods owned by the Core. Their names are relatively self explanatory, but here's a brief overview:
+`/myCore/Core.(hpp/cpp)` is where the user can create variables and declare methods. Also included in here is the pre-made methods owned by the Core. Their names are relatively self explanatory, but here's a brief overview:
 
 `Core(){};` - This is the constructor of the Core, it's not advised to use this to initialise variables or objects in here, use _Setup_.
 
@@ -33,7 +33,7 @@ _/myCore/Core.(hpp/cpp)_ is where the user can create variables and declare meth
 
 ***
 
-_/myComponents/exampleComponent.(hpp/cpp)_ This is an example component, it will add a force to the entity it is attached to when directional keys are pressed.
+`/myComponents/exampleComponent.(hpp/cpp)` This is an example component, it will add a force to the entity it is attached to when directional keys are pressed.
 
 
 
