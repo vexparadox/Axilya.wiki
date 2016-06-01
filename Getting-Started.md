@@ -3,6 +3,14 @@ Getting started is as easy as editing the files in the "gamesrc" directory. You 
 You will be shown with two files and two folders. Compiling the program now will show a blank white window.
 ***
 
+The Makefile uses custom directory inputs, that means that any header file in `/gamesrc/` can be included using system tags:
+
+    #include <CoreMain.h>
+
+This, for example, can be used in any file and any directory in `/gamesrc/`.
+
+### What's included
+
 `/myComponents/` This is a placeholder folder for your custom components.
 
 `/myCore/` This is where your Core is, this controls your main game loop.

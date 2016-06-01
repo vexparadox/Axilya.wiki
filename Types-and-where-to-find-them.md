@@ -1,6 +1,6 @@
 In closedFrameworks there are several Types or pre-defined objects that will come in handy.
 
-You will have to `#include "CoreMain.h` if you've made you own files.
+You will have to `#include <CoreMain.h>` if you've made you own files.
 
 1. [Maths](#maths)
 
@@ -9,7 +9,6 @@ You will have to `#include "CoreMain.h` if you've made you own files.
 # Maths
 Unless you have `using namespace Math;` you will have to prefix these commands with `Math::`
 
-To access these methods you may also have to `#include "Math.h"`
 ## Vectors
 Vectors are a type of container class that hold either 2 or 3 float values. They contain methods that allows you to manipulate this data as mathematical vectors.
 

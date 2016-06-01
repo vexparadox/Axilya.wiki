@@ -25,9 +25,9 @@ They take no parameters.
 
 A Component, by definition, is a part or element of a larger whole and in closedFrameworks they work in a similar way. Each Entity holds a set of Components that each do different things each update loop. Some are preset and pre-defined like Transforms or RigidBody but it's easy to create your own!
 
-An example of creating your own can be seen in `exampleComponent` in the `/gamesrc/` directory. To define your own component you can set them up as follows:
+An example of creating your own can be seen in `myComponents/exampleComponent` in the `/gamesrc/` directory. To define your own component you can set them up as follows:
 
-    #include "CoreMain.h"
+    #include <CoreMain.h>
     class myComponent : public Component{
     myComponent(Entity* owner);
     void update();
