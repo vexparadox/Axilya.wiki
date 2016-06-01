@@ -1,4 +1,4 @@
-Getting started is as easy as editing the files in the "gamesrc" directory. You will never have to edit files outside of here so it's recomended you use this directory for your project folder in Sublime, Atom etc.
+Getting started is as easy as editing the files in the `/gamesrc/` directory. You will never have to edit files outside of here so it's recomended you use this directory for your project folder in Sublime, Atom etc.
 
 You will be shown with two files and two folders. Compiling the program now will show a blank white window.
 ***
