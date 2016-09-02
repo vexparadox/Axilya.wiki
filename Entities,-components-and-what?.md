@@ -76,7 +76,7 @@ This will return a pointer to the Entity with the given name if it exists.
 
 You can tag these things together!
 
-    getScene->findEntity("OtherEntitiesName")->getComponent<OtherComponent>();
+    getScene()->findEntity("OtherEntitiesName")->getComponent<OtherComponent>();
 
 This will return a pointer to the OtherComponent that's attached to the Entity with the name "OtherEntitiesName"
 
