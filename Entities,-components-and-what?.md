@@ -32,7 +32,7 @@ The Transform is automatically created for you when you make a new Entity.
 
     Entity* e = new Entity("name", 100, 100, 50, 50);
 
-We've created an Entity called "name" with and x,y coordinate of 100,100 and a width,height of 50,50. `e` is a pointer to this Entity.
+We've created an Entity called "name" with and `x, y` coordinate of `100, 100` and a `width, height` of `50, 50`.
 
 Right now `e`, our entity, doesn't belong to Scene yet so nothing will change when you compile.
 
