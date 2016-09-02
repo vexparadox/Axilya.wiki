@@ -45,61 +45,61 @@ Trusting that you've added the Scene's update and draw to your loop you will now
 A Component, by definition, is a part or element of a larger whole and in closedFrameworks they work in a similar way. Each Entity holds a set of Components that each do different things each update loop. Some are preset and pre-defined like Transforms or RigidBody but it's easy to create your own!
 
 An example of creating your own can be seen in `myComponents/Entities/exampleComponent` in the `/gamesrc/` directory. To define your own component you can set them up as follows:
-
+```C++
     #include "CoreMain.h"
     class myComponent : public Component{
     myComponent();
     void update();
     };
-
+```
 This is your class decleration. You can put your Component's instructions in the `void update()` definition.
-
+```C++
     void myComponent::update(){
     owner->getTransform()->getPos().x += 5;
     }
-
+```
 The above will access the Component's owner, then the default made Transform component, then the position stored inside it and increase the x value by 5.
 
 `owner` is the Entity that the Component belongs to. Components can store any data and have any methods you like, but only `update()` will be called by the Scene.
 
 There are many useful things you can access inside of a Component. You can get other Components attached to the owner
-
+```C++
     owner->getComponent<OtherComponent>();
-
+```
 This will return a pointer to the specific OtherComponent that's attached to the `owner` of both your current Component and OtherComponent.
 
 You can also get other Entities which are in the same Scene as your Component's `owner` using the name you've given them.
-
+```C++
     getScene()->findEntity("OtherEntitiesName");
-
+```
 This will return a pointer to the Entity with the given name if it exists.
 
 You can tag these things together!
-
+```C++
     getScene()->findEntity("OtherEntitiesName")->getComponent<OtherComponent>();
-
+```
 This will return a pointer to the OtherComponent that's attached to the Entity with the name "OtherEntitiesName"
 
 To add a custom Component to an Entity can use:
-
+```C++
     Entity::addComponent(Component* c);
-
+```
 
 ## Pre-made Components
 
 ### Transform
 
 This Component, as previously mentioned, is automatically attached to every Entity that is made. It contains the position and size of the Entity it is attached to.
-
+```C++
     Transform::getPos()
     Transform::getSize()
-
+```
 These two methods return `Math::Vector2D` objects.
 
 You can get access to the Transform from an Entity using:
-
+```C++
     Entity::getTransform();
-
+```
 You don't need to worry about creating your own Transform objects.
 
 ### RigidBody
@@ -107,26 +107,26 @@ You don't need to worry about creating your own Transform objects.
 RigidBody is the Component that makes Entities really exist in the scene. They give Entities mass and apply physics to them, also if it has a Collider attached it will take that into consideration.
 
 To add a RigidBody to an Entity you can do the following:
-
+```C++
     Entity::addRigidBody(bool gravity);
-
+```
 OR
-
+```C++
     Entity::addRigidBody(RigidBody* r);
-
+```
 The RigidBody object takes a bool, this is simply whether gravity will be applied or not. You can change this after construction.
-
+```C++
     RigidBody::setGravity(bool g);
-
+```
 You can get the RigidBody from an Entity using:
-
+```C++
     Entity::getRigidBody();
-
+```
 RigidBodies also have methods that allow the user manipulate the object, this is reccomended in comparison to just changing Transform values.
-
+```C++
     RigidBody::addForce(float x, float y);
     RigidBody::addForce(Math::Vector2D v);
-
+```
 These will apply a velocity to the Entity whilst still applying physics.
 
 ### Box Collider
@@ -134,11 +134,11 @@ These will apply a velocity to the Entity whilst still applying physics.
 This is a Collider, it's used by RigidBody to check when the Entity moves but will also act as a barrier without.
 
 To add a Collider to an Entity do the following:
-
+```C++
     Entity::addCollider(Collider* c);
-
+```
 Entities can only have one Collider at a time, to get the current Collider attached use:
-
+```C++
     Entity::getCollider();
-
+```
 Colliders have no special methods, they are used by other Components.

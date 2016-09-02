@@ -14,13 +14,12 @@ StaticSprite is a type of Sprite that's applied to an Entity to give it a textur
 
 To create and attach a StaticSprite to an Entity follow below in your Core::setup method:
 ```C++
-    int manStand1ID = resourceManager->addTexture("man_stand1.png)
+    int manStand1ID = resourceManager->addTexture("man_stand1.png);
     StaticSprite* standingSprite = new StaticSprite("man_stand1");
     standingSprite->setTexture(manStand1ID);
     manEntity->addSprite(standingSprite);
 
     manEntity->setSprite("man_stand1");
-    OR
     manEntity->setSprite(standingSprite);
 ```
 A quick overview of what's happening here is as follows:
