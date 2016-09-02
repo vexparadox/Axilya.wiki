@@ -6,7 +6,7 @@ A brief overview on how to get started
 An explanation of what ECS is
 ### [Sprites and animations](https://github.com/vexparadox/cFMake/wiki/Sprites)
 How to add Sprites and Animations to Entities
-### [User Input](https://github.com/vexparadox/cFMake/wiki/User-Input)
+### [User Input](https://github.com/vexparadox/cFMake/wiki/User-Inputs)
 How to get the status of the Keyboard and Mouse
 ### [So you want Graphics?](https://github.com/vexparadox/cFMake/wiki/So-you-want-Graphics%3F)
 How to draw stuff without ECS!
