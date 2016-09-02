@@ -1,17 +1,13 @@
-Here are some useful things you can do inside of the Core object.
+Here are some useful things you can do in closedFrameworks.
 
 ***
 
 ### Get the window size
 
-Typing `windowWidth` or `windowHeight` within Core will give you access to the values you set initially in _main_ as integers.
+Using `Runner::getWidth()` and `Runner::getHeight()` to get the window width and height.
 
-### The status of Events
+### Getting other Entities in the same Scene
 
-Inside of Core is a record of if any keys or buttons are being pressed. Use `keyIsPressed` and `mouseIsPressed` to get a boolean of these values.
-
-Along side this you can get the last pressed keyCode `keyCode` or mouse button `mouseButton`.
-
-### Get the mouse position
-
-You can get the mouse position as integers using `mouseX` and `mouseY`. Note that these will both be 0 for the first frame.
+When inside a Component attached to an Entity you can access other Entities within the same Scene using their unique identifier.
+    getScene()->findEntity("name");
+This will return an Entity* if it exists.
