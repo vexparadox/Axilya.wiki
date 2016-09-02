@@ -37,7 +37,7 @@ We've created an Entity called "name" with and `x, y` coordinate of `100, 100` a
 Right now `e`, our entity, doesn't belong to Scene yet so nothing will change when you compile.
 ```C++
     Scene::addEntity(e);
-
+```
 Trusting that you've added the Scene's update and draw to your loop you will now see a black rectangle on your screen!
 
 # Components
