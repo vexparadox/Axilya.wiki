@@ -1,7 +1,8 @@
 So you've probably seen `Entity Component System` mentioned a fair bit so far, here I will give a brief overview of what that all means.
 
+For a fully fledged example of how these things interact, see the repository which contains example code.
 
-More will be added soon!
+This is still all a bit in the air so hold on!
 ***
 
 # Scenes
