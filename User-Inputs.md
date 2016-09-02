@@ -21,7 +21,7 @@ You can also get the cursor position within your game
     Input::mouseX;
     Input::mouseY;
 
-Remember it's not recommended to do click detection on your entity by yourself, use the inbuilt virtual methods provided by Component.
+Remember it's not recommended to do click detection on inside of your Component's update, use the inbuilt virtual methods provided by Component.
 
     virtual void onClick(int mouseButton); // is called when the parent entity is clicked on
     virtual void onHover(); //is called when the cursor is ontop of the parent entity
