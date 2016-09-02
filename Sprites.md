@@ -13,7 +13,7 @@ You don't have to worry about this, unless you want to, you just have to create 
 StaticSprite is a type of Sprite that's applied to an Entity to give it a texture, this can be used for when your character is standing still for example.
 
 To create and attach a StaticSprite to an Entity follow below in your Core::setup method:
-
+```C++
     int manStand1ID = resourceManager->addTexture("man_stand1.png)
     StaticSprite* standingSprite = new StaticSprite("man_stand1");
     standingSprite->setTexture(manStand1ID);
@@ -22,7 +22,7 @@ To create and attach a StaticSprite to an Entity follow below in your Core::setu
     manEntity->setSprite("man_stand1");
     OR
     manEntity->setSprite(standingSprite);
-
+```
 A quick overview of what's happening here is as follows:
 
 -We load an image into the RM and save the textureID it returns.
