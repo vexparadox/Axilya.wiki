@@ -1,4 +1,4 @@
-You can get the satatus of Keyboard and Mouse Inputs using the static Input class.
+You can get the status of Keyboard and Mouse Inputs using the static Input class.
 
 ***
 
