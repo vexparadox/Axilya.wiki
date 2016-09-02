@@ -12,14 +12,14 @@ A Scene is a collection of Entities and a World. Worlds arn't currently implemen
 Inside of each Scene is an update and draw loop that goes as follows. The World will be updated, then Entities (this updates their Components). Then the World will be drawn and then the Entities.
 
 To create a scene you simply need to:
-
+```C++
     Scene s;
-
+```
 And call these in Core::update() and Core::draw() respectively.
-
+```C++
     s->update();
     s->draw();
-
+```
 They take no parameters.
 
 # Entities
@@ -29,13 +29,13 @@ Entity is a broad and philosophical term that basically means `a thing`.
 In CF, each of these things have other mini-things attached to them, these are called Components. Entities, at creation, only contain a few simple Components like Transform and Animator. We'll cover the Animator when we talk about Sprites.
 
 The Transform is automatically created for you when you make a new Entity.
-
+```C++
     Entity* e = new Entity("name", 100, 100, 50, 50);
-
+```
 We've created an Entity called "name" with and `x, y` coordinate of `100, 100` and a `width, height` of `50, 50`.
 
 Right now `e`, our entity, doesn't belong to Scene yet so nothing will change when you compile.
-
+```C++
     Scene::addEntity(e);
 
 Trusting that you've added the Scene's update and draw to your loop you will now see a black rectangle on your screen!
