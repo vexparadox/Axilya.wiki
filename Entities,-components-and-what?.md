@@ -23,11 +23,15 @@ They take no parameters.
 
 # Entities
 
-Entities is a broad and philosophical term that basically means `a thing`. Each of these things have other mini-things attached to them, these are called Components. Entities, at creation, only contain one simple Component called a Transform.
+Entity is a broad and philosophical term that basically means `a thing`.
+
+In CF, each of these things have other mini-things attached to them, these are called Components. Entities, at creation, only contain a few simple Components like Transform and Animator. We'll cover the Animator when we talk about Sprites.
 
 The Transform is automatically created for you when you make a new Entity.
 
     Entity* e = new Entity("name", 100, 100, 50, 50);
+
+We've created an Entity called "name" with and x,y coordinate of 100,100 and a width,height of 50,50. `e` is a pointer to this Entity.
 
 Right now `e`, our entity, doesn't belong to Scene yet so nothing will change when you compile.
 
