@@ -12,7 +12,7 @@ You don't have to worry about this, unless you want to, you just have to create 
 
 StaticSprite is a type of Sprite that's applied to an Entity to give it a texture, this can be used for when your character is standing still for example.
 
-To create and attach a StaticSprite to an Entity follow below in you Core::setup method:
+To create and attach a StaticSprite to an Entity follow below in your Core::setup method:
 
     int manStand1ID = resourceManager->addTexture("man_stand1.png)
     StaticSprite* standingSprite = new StaticSprite("man_stand1");
@@ -25,16 +25,13 @@ To create and attach a StaticSprite to an Entity follow below in you Core::setup
 
 A quick overview of what's happening here is as follows:
 
-We load an image into the RM and save the textureID it returns. 
+-We load an image into the RM and save the textureID it returns. 
+-We then create a new StaticSprite with the name "man_stand1".
+-We give it the texture of the image we loaded earlier. 
+-We can now add the StaticSprite to a predefined Entity(manEntity), it's now been saved in the Entities Animator.
+-The slightly more complex part is how we set the current Sprite, this is what will be shown until changed each frame. 
+-You can use the name you gave the StaticSprite OR a pointer to the StaticSprite.
 
-We then create a new StaticSprite with the name "man_stand1".
-
-We give it the texture of the image we loaded earlier. 
-
-We can now add the StaticSprite to a predefined Entity(manEntity), it's now been saved in the Entities Animator.
-
-The slightly more complex part is how we set the current Sprite, this is what will be shown until changed each frame. You can use the name you gave the StaticSprite OR a pointer to the StaticSprite.
-
-Using the name is useful when you've setup multiple different Sprites for an Entity and want to switch between them inside of a Component where it's unlikely (and impractical) to keep pointers to them all.
+Using the name to select a Sprite is useful when you've setup multiple different Sprites for an Entity and want to switch between them inside of a Component where it's unlikely (and impractical) to keep pointers to them all.
 
 
