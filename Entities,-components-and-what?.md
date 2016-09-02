@@ -21,26 +21,59 @@ And call these in Core::update() and Core::draw() respectively.
 
 They take no parameters.
 
+# Entities
+
+Entities is a broad and philosophical term that basically means `a thing`. Each of these things have other mini-things attached to them, these are called Components. Entities, at creation, only contain one simple Component called a Transform.
+
+The Transform is automatically created for you when you make a new Entity.
+
+    Entity* e = new Entity("name", 100, 100, 50, 50);
+
+Right now `e`, our entity, doesn't belong to Scene yet so nothing will change when you compile.
+
+    Scene::addEntity(e);
+
+Trusting that you've added the Scene's update and draw to your loop you will now see a black rectangle on your screen!
+
 # Components
 
 A Component, by definition, is a part or element of a larger whole and in closedFrameworks they work in a similar way. Each Entity holds a set of Components that each do different things each update loop. Some are preset and pre-defined like Transforms or RigidBody but it's easy to create your own!
 
-An example of creating your own can be seen in `myComponents/exampleComponent` in the `/gamesrc/` directory. To define your own component you can set them up as follows:
+An example of creating your own can be seen in `myComponents/Entities/exampleComponent` in the `/gamesrc/` directory. To define your own component you can set them up as follows:
 
-    #include <CoreMain.h>
+    #include "CoreMain.h"
     class myComponent : public Component{
-    myComponent(Entity* owner);
+    myComponent();
     void update();
     };
 
-This is your class decleration. The constructor must pass an Entity* up to the base Component class. You can put your Component's instructions in the `void update()` definition.
+This is your class decleration. You can put your Component's instructions in the `void update()` definition.
 
     void myComponent::update(){
     owner->getTransform()->getPos().x += 5;
     }
 
 The above will access the Component's owner, then the default made Transform component, then the position stored inside it and increase the x value by 5.
-`owner` is the `Entity*` that is passed in during the Components creation, this signifies the Entity that the Component belongs to. Components can store any data and have any methods you like, but only `update()` will be called by the Scene.
+
+`owner` is the Entity that the Component belongs to. Components can store any data and have any methods you like, but only `update()` will be called by the Scene.
+
+There are many useful things you can access inside of a Component. You can get other Components attached to the owner
+
+    owner->getComponent<OtherComponent>();
+
+This will return a pointer to the specific OtherComponent that's attached to the `owner` of both your current Component and OtherComponent.
+
+You can also get other Entities which are in the same Scene as your Component's `owner` using the name you've given them.
+
+    getScene()->findEntity("OtherEntitiesName");
+
+This will return a pointer to the Entity with the given name if it exists.
+
+You can tag these things together!
+
+    getScene->findEntity("OtherEntitiesName")->getComponent<OtherComponent>();
+
+This will return a pointer to the OtherComponent that's attached to the Entity with the name "OtherEntitiesName"
 
 To add a custom Component to an Entity can use:
 
@@ -104,17 +137,3 @@ Entities can only have one Collider at a time, to get the current Collider attac
     Entity::getCollider();
 
 Colliders have no special methods, they are used by other Components.
-
-# Entities
-
-Entities is a broad and philosophical term that basically means `a thing`. Each of these things have other mini-things attached to them, these are called Components. Entities, at creation, only contain one simple Component called a Transform.
-
-The Transform is automatically created for you when you make a new Entity.
-
-    Entity* e = new Entity(100, 100, 50, 50);
-
-Right now `e`, our entity, doesn't belong to Scene yet so nothing will change when you compile.
-
-    Scene::addEntity(e);
-
-Trusting that you've added the Scene's update and draw to your loop you will now see a black rectangle on your screen!

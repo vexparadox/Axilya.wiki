@@ -1,7 +1,7 @@
 Most of the time you don't want little coloured squares to represent your Entities. Here you will learn how to animate and texture them.
 
  ***
- 
+
 # Sprites
 
 Sprite is an abstract class that controls the drawing code. Each Entity has their own Animator which can store lots of different types of Sprites and switch between them on the fly.
@@ -34,7 +34,7 @@ A quick overview of what's happening here is as follows:
 -We can now add the StaticSprite to a predefined Entity(manEntity), it's now been saved in the Entities Animator.
 
 -The slightly more complex part is how we set the current Sprite, this is what will be shown until changed each frame.
- 
+
 -You can use the name you gave the StaticSprite OR a pointer to the StaticSprite.
 
 Using the name to select a Sprite is useful when you've setup multiple different Sprites for an Entity and want to switch between them inside of a Component where it's unlikely (and impractical) to keep pointers to them all.
