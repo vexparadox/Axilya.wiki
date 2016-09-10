@@ -15,29 +15,70 @@ StaticSprite is a type of Sprite that's applied to an Entity to give it a textur
 To create and attach a StaticSprite to an Entity follow below in your Core::setup method:
 
 ```C++
-    int manStand1ID = resourceManager->addTexture("man_stand1.png");
-    StaticSprite* standingSprite = new StaticSprite("man_stand1");
-    standingSprite->setTexture(manStand1ID);
+    StaticSprite* standingSprite = new StaticSprite("man_stand1", "man_stand1.png");
     manEntity->addSprite(standingSprite);
-
-    manEntity->setSprite("man_stand1");
-    manEntity->setSprite(standingSprite);
 ```
 
 A quick overview of what's happening here is as follows:
 
--We load an image into the RM and save the textureID it returns.
+- We then create a new StaticSprite with the name "man_stand1" and a filename "man_stand1.png"
 
--We then create a new StaticSprite with the name "man_stand1".
+- We can now add the StaticSprite to a predefined Entity(manEntity), it's now been saved in the Entities Animator.
 
--We give it the texture of the image we loaded earlier.
+To see how to swap which sprite is being displayed, see Swapping Sprites.
 
--We can now add the StaticSprite to a predefined Entity(manEntity), it's now been saved in the Entities Animator.
+## AnimatedSprite
 
--The slightly more complex part is how we set the current Sprite, this is what will be shown until changed each frame.
+AnimatedSprite is a type of Sprite that's applied to an Entity to give it an animation. An animation is simply a cycle of slightly differing images being shown at such speed that it tricks out brain to see motion.
 
--You can use the name you gave the StaticSprite OR a pointer to the StaticSprite.
+To create and attach an AnimatedSprite to an Entity follow below:
 
-Using the name to select a Sprite is useful when you've setup multiple different Sprites for an Entity and want to switch between them inside of a Component where it's unlikely (and impractical) to keep pointers to them all.
+```C++
+    AnimatedSprite* runningSprite = new AnimatedSprite("man_run_right", 5);
+    runningSprite->addTexture("man_run_right1.png");
+    runningSprite->addTexture("man_run_right2.png");
+    runningSprite->addTexture("man_run_right3.png");
+    runningSprite->addTexture("man_run_right4.png");
+    manEntity->addSprite(runningSprite);
+```
 
+Let's go through what's happening here.
+
+- We create an AnimatedSprite with a name of "man_run_right" and `frameLength` of 5.
+
+- The `frameLength` defines how many frames each texture will be shown for.
+
+- We then add 4 textures to the `runningSprite`, they are shown in the order they are added.
+
+- We now add the Sprite to the `manEntity`.
+
+When the game runs, you'll see the animator cycling through the 4 textures we've added.
+
+You'll notice it will loop continuously and will have "replaced" any previous sprites we've added to this Entity.
+
+## Swapping Sprites
+
+Once you've added a few sprites you'll probably want to change which ones are being shown at certain times in your game. We'll use the two example Sprites we've made further up this page.
+
+To swap between Sprites during runtime we need to place the code in a `Component` and remember the name we gave them. By using the name we don't have to hold onto instances of each Sprite (imagine if you have 20+), but just remember their names.
+
+Let's say we want to show the `runningSprite` when we press Right and the `standingSprite` when we're not.
+
+Inside of the `update` method of a `Component` that's attached to an `Entity` that has both of these sprites we can put the following code:
+
+```C++
+    if(Input::getKey("Right")){
+    owner->getAnimator()->setSprite("man_run_right");
+    }else{
+    owner->getAnimator()->setSprite("man_stand1");
+    }
+```
+
+Let's go over what's happening.
+
+- We check if the Right arrow key is being pressed.
+
+- If it is, we set the current sprite to "man_run_right". The `AnimatedSprite` we created earlier in Core.
+
+- If it's not, we set the current sprite to "man_stand1". The `StaticSprite` we created earlier in Core.
 
