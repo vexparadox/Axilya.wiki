@@ -4,15 +4,15 @@ Most of the time you don't want little coloured squares to represent your Entiti
 
 # Sprites
 
-Sprite is an abstract class that controls the drawing code. Each Entity has their own Animator which can store lots of different types of Sprites and switch between them on the fly.
+`Sprite` is an abstract class that controls the drawing code. Each `Entity` has their own `Animator` which can store lots of different types of Sprites and switch between them on the fly.
 
 You don't have to worry about this, unless you want to, you just have to create sprites, attach them and swap between them to fit your own game!
 
 ## StaticSprite
 
-StaticSprite is a type of Sprite that's applied to an Entity to give it a texture, this can be used for when your character is standing still for example.
+`StaticSprite` is a type of `Sprite` that's applied to an Entity to give it a texture, this can be used for when your character is standing still for example.
 
-To create and attach a StaticSprite to an Entity follow below in your Core::setup method:
+To create and attach a `StaticSprite` to an Entity follow below in your Core::setup method:
 
 ```C++
     StaticSprite* standingSprite = new StaticSprite("man_stand1", "man_stand1.png");
@@ -21,17 +21,17 @@ To create and attach a StaticSprite to an Entity follow below in your Core::setu
 
 A quick overview of what's happening here is as follows:
 
-- We then create a new StaticSprite with the name "man_stand1" and a filename "man_stand1.png"
+- We then create a new `StaticSprite` with the name "man_stand1" and a filename "man_stand1.png"
 
-- We can now add the StaticSprite to a predefined Entity(manEntity), it's now been saved in the Entities Animator.
+- We can now add the `StaticSprite` to a predefined `Entity` (manEntity), it's now been saved in the Entities Animator.
 
 To see how to swap which sprite is being displayed, see Swapping Sprites.
 
 ## AnimatedSprite
 
-AnimatedSprite is a type of Sprite that's applied to an Entity to give it an animation. An animation is simply a cycle of slightly differing images being shown at such speed that it tricks out brain to see motion.
+`AnimatedSprite` is a type of `Sprite` that's applied to an `Entity`` to give it an animation. An animation is simply a cycle of slightly differing images being shown at such speed that it tricks out brain to see motion.
 
-To create and attach an AnimatedSprite to an Entity follow below:
+To create and attach an `AnimatedSprite` to an `Entity` follow below:
 
 ```C++
     AnimatedSprite* runningSprite = new AnimatedSprite("man_run_right", 5);
@@ -44,7 +44,7 @@ To create and attach an AnimatedSprite to an Entity follow below:
 
 Let's go through what's happening here.
 
-- We create an AnimatedSprite with a name of "man_run_right" and `frameLength` of 5.
+- We create an `AnimatedSprite` with a name of "man_run_right" and `frameLength` of 5.
 
 - The `frameLength` defines how many frames each texture will be shown for.
 
