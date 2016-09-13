@@ -7,9 +7,9 @@ This is still all a bit in the air so hold on!
 
 # Scenes
 
-A Scene is a collection of Entities and a World. Worlds arn't currently implemented but Entities will be explained further on.
+A `Scene` is a collection of `Entities` and a `World`. Worlds arn't currently fully implemented yet, but `Entities` will be explained further on.
 
-Inside of each Scene is an update and draw loop that goes as follows. The World will be updated, then Entities (this updates their Components). Then the World will be drawn and then the Entities.
+Inside of each `Scene` is an update and draw loop that goes as follows. The `World` will be updated, then `Entities` (this updates their `Components`). Then the `World` will be drawn and then the `Entities`.
 
 To create a scene you simply need to:
 
@@ -38,31 +38,39 @@ The Transform is automatically created for you when you make a new Entity.
     Entity* e = new Entity("name", 100, 100, 50, 50);
 ```
 
-We've created an Entity called "name" with and `x, y` coordinate of `100, 100` and a `width, height` of `50, 50`.
+We've created an `Entity` called "name" with and `x, y` coordinate of `100, 100` and a `width, height` of `50, 50`.
 
-Right now `e`, our entity, doesn't belong to Scene yet so nothing will change when you compile.
+Right now `e`, our entity, doesn't belong to `Scene` yet so nothing will change when you compile.
 
 ```C++
-    Scene::addEntity(e);
+    s->addEntity(e);
 ```
 
-Trusting that you've added the Scene's update and draw to your loop you will now see a black rectangle on your screen!
+Trusting that you've added the `Scene`'s update and draw to your loop you will now see a black rectangle on your screen!
 
 # Components
 
-A Component, by definition, is a part or element of a larger whole and in closedFrameworks they work in a similar way. Each Entity holds a set of Components that each do different things each update loop. Some are preset and pre-defined like Transforms or RigidBody but it's easy to create your own!
+A `Component`, by definition, is a part or element of a larger whole and in closedFrameworks they work in a similar way. Each `Entity` holds a set of `Components` that each do different things each update loop. Some are preset and pre-defined like `Transform` or `RigidBody` but it's easy to create your own!
 
-An example of creating your own can be seen in `myComponents/Entities/exampleComponent` in the `/gamesrc/` directory. To define your own component you can set them up as follows:
+An example of creating your own can be seen in `myComponents/Entities/RigidBodyMove` in the `/gamesrc/` directory. To define your own component you can set them up as follows:
 
 ```C++
-    #include "CoreMain.h"
+    #include "../../CoreMain.h"
     class myComponent : public Component{
-    myComponent();
-    void update();
+    public:
+    void start(); // Use to setup variables
+    void update(); // called every frame, use for logic
+
+    //These methods are only called if the owner has a Collider
+    void onCollision(Entity* e); // called when another Entity collides with this one
+    void onClick(int mouseButton); // called when the Entity is clicked on
+    void onHover(); // called when the Entity is hovered over
     };
 ```
 
 This is your class decleration. You can put your Component's instructions in the `void update()` definition.
+
+Note that you don't have to implement all of the virtual methods `Component` gives you.
 
 ```C++
     void myComponent::update(){
