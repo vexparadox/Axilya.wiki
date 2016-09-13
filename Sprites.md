@@ -10,9 +10,9 @@ You don't have to worry about this, unless you want to, you just have to create 
 
 ## StaticSprite
 
-`StaticSprite` is a type of `Sprite` that's applied to an Entity to give it a texture, this can be used for when your character is standing still for example.
+`StaticSprite` is a type of `Sprite` that's applied to an `Entity` to give it a texture, this can be used for when your character is standing still for example.
 
-To create and attach a `StaticSprite` to an Entity follow below in your Core::setup method:
+To create and attach a `StaticSprite` to an `Entity` follow below in your `Core::setup` method:
 
 ```C++
     StaticSprite* standingSprite = new StaticSprite("man_stand1", "man_stand1.png");
@@ -23,7 +23,7 @@ A quick overview of what's happening here is as follows:
 
 - We then create a new `StaticSprite` with the name "man_stand1" and a filename "man_stand1.png"
 
-- We can now add the `StaticSprite` to a predefined `Entity` (manEntity), it's now been saved in the Entities Animator.
+- We can now add the `StaticSprite` to a predefined `Entity`'s Animator. This `Sprite` will now be drawn in place of a rectangle.
 
 To see how to swap which sprite is being displayed, see Swapping Sprites.
 
@@ -31,7 +31,7 @@ To see how to swap which sprite is being displayed, see Swapping Sprites.
 
 `AnimatedSprite` is a type of `Sprite` that's applied to an `Entity` to give it an animation. An animation is simply a cycle of slightly differing images being shown at such speed that it tricks our brain to see motion.
 
-To create and attach an `AnimatedSprite` to an `Entity` follow below:
+To create and attach an `AnimatedSprite` to an `Entity` follow below in your `Core::setup` method:
 
 ```C++
     AnimatedSprite* runningSprite = new AnimatedSprite("man_run_right", 5);
@@ -62,7 +62,7 @@ Once you've added a few sprites you'll probably want to change which ones are be
 
 To swap between Sprites during runtime we need to place the code in a `Component` and remember the name we gave them. By using the name we don't have to hold onto instances of each Sprite (imagine if you have 20+), but just remember their names.
 
-Let's say we want to show the `runningSprite` when we press Right and the `standingSprite` when we're not.
+Let's say we want to show the `runningSprite` when we press Right and the `standingSprite` when we're not. Note that the order you added the `Sprites` to the `Entity` does not matter.
 
 Inside of the `update` method of a `Component` that's attached to an `Entity` that has both of these sprites we can put the following code:
 
@@ -81,4 +81,3 @@ Let's go over what's happening.
 - If it is, we set the current sprite to "man_run_right". The `AnimatedSprite` we created earlier in Core.
 
 - If it's not, we set the current sprite to "man_stand1". The `StaticSprite` we created earlier in Core.
-
