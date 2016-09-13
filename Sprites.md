@@ -16,7 +16,7 @@ To create and attach a `StaticSprite` to an Entity follow below in your Core::se
 
 ```C++
     StaticSprite* standingSprite = new StaticSprite("man_stand1", "man_stand1.png");
-    manEntity->addSprite(standingSprite);
+    manEntity->getAnimator()->addSprite(standingSprite);
 ```
 
 A quick overview of what's happening here is as follows:
@@ -29,7 +29,7 @@ To see how to swap which sprite is being displayed, see Swapping Sprites.
 
 ## AnimatedSprite
 
-`AnimatedSprite` is a type of `Sprite` that's applied to an `Entity`` to give it an animation. An animation is simply a cycle of slightly differing images being shown at such speed that it tricks out brain to see motion.
+`AnimatedSprite` is a type of `Sprite` that's applied to an `Entity` to give it an animation. An animation is simply a cycle of slightly differing images being shown at such speed that it tricks our brain to see motion.
 
 To create and attach an `AnimatedSprite` to an `Entity` follow below:
 
@@ -39,7 +39,7 @@ To create and attach an `AnimatedSprite` to an `Entity` follow below:
     runningSprite->addTexture("man_run_right2.png");
     runningSprite->addTexture("man_run_right3.png");
     runningSprite->addTexture("man_run_right4.png");
-    manEntity->addSprite(runningSprite);
+    manEntity->getAnimator()->addSprite(runningSprite);
 ```
 
 Let's go through what's happening here.
