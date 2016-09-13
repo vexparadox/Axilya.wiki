@@ -119,8 +119,8 @@ To add a custom Component to an Entity can use:
 This Component, as previously mentioned, is automatically attached to every Entity that is made. It contains the position and size of the Entity it is attached to.
 
 ```C++
-    Transform::getPos();
-    Transform::getSize();
+    e->getTransform()->getPos();
+    e->getTransform()->getSize();
 ```
 
 These two methods return `Math::Vector2D` objects.
@@ -128,7 +128,7 @@ These two methods return `Math::Vector2D` objects.
 You can get access to the Transform from an Entity using:
 
 ```C++
-    Entity::getTransform();
+    e->getTransform();
 ```
 
 You don't need to worry about creating your own Transform objects.
