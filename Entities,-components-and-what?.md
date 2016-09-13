@@ -62,7 +62,7 @@ An example of creating your own can be seen in `myComponents/Entities/RigidBodyM
     void update(); // called every frame, use for logic
 
     //These methods are only called if the owner has a Collider
-    void onCollision(Entity* e); // called when another Entity collides with this one
+    void onCollision(Entity* e); // called when another Entity collides with this
     void onClick(int mouseButton); // called when the Entity is clicked on
     void onHover(); // called when the Entity is hovered over
     };
@@ -109,7 +109,7 @@ This will return a pointer to the OtherComponent that's attached to the Entity w
 To add a custom Component to an Entity can use:
 
 ```C++
-    Entity::addComponent(Component* c);
+    e->addComponent(new myComponent());
 ```
 
 ## Pre-made Components
@@ -135,55 +135,55 @@ You don't need to worry about creating your own Transform objects.
 
 ### RigidBody
 
-RigidBody is the Component that makes Entities really exist in the scene. They give Entities mass and apply physics to them, also if it has a Collider attached it will take that into consideration.
+`RigidBody` is the `Component` that makes `Entities` interact in the scene. They give `Entities` mass and apply physics to them, also if it has a `Collider` attached it will take that into consideration.
 
-To add a RigidBody to an Entity you can do the following:
+To add a `RigidBody` to an `Entity` you can do the following where `e` is a predefined `Entity`:
 
 ```C++
-    Entity::addRigidBody(bool gravity);
+    e->addRigidBody(bool gravity);
 ```
 
 OR
 
 ```C++
-    Entity::addRigidBody(RigidBody* r);
+    e->addRigidBody(new RigidBody());
 ```
 
 The RigidBody object takes a bool, this is simply whether gravity will be applied or not. You can change this after construction.
 
 ```C++
-    RigidBody::setGravity(bool g);
+    e->getRigidBody()->setGravity(bool g);
 ```
 
 You can get the RigidBody from an Entity using:
 
 ```C++
-    Entity::getRigidBody();
+    e->getRigidBody();
 ```
 
 RigidBodies also have methods that allow the user manipulate the object, this is reccomended in comparison to just changing Transform values.
 
 ```C++
-    RigidBody::addForce(float x, float y);
-    RigidBody::addForce(Math::Vector2D v);
+    e->getRigidBody()->addForce(4, 4);
+    e->getRigidBody()->addForce(Math::Vector2D(4, 4));
 ```
 
 These will apply a velocity to the Entity whilst still applying physics.
 
 ### Box Collider
 
-This is a Collider, it's used by RigidBody to check when the Entity moves but will also act as a barrier without.
+This is a `Collider`, it's used by `RigidBody` to check when the `Entity` moves but will also act as a barrier without.
 
-To add a Collider to an Entity do the following:
-
-```C++
-    Entity::addCollider(Collider* c);
-```
-
-Entities can only have one Collider at a time, to get the current Collider attached use:
+To add a `Collider` to an `Entity` do the following:
 
 ```C++
-    Entity::getCollider();
+    e->addCollider(new BoxCollider());
 ```
 
-Colliders have no special methods, they are used by other Components.
+`Entities` can only have one `Collider` at a time, to get the current `Collider` attached use:
+
+```C++
+    e->getCollider();
+```
+
+`Colliders` have no special methods, they are used by other `Components`.
