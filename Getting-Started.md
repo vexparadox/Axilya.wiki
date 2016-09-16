@@ -15,7 +15,7 @@ This, for example, can be used in any file and any directory in `/gamesrc/`.
 
 `/myCore/` This is where your Core is, this controls your main game loop.
 
-`CoreMain.H` is how you can hook into the code base of closedFrameworks, for basic use just include it in any custom files.
+`CoreMain.h` is how you can hook into the code base of closedFrameworks, for basic use just include it in any custom files.
 
 `main.cpp` is where you setup your window size, title and desired maximum framerate (coming soon).
 
@@ -27,21 +27,22 @@ Use the that constructor template. Eg.
 
 ***
 
-`/myCore/Core.(hpp/cpp)` is where the user can create variables and declare methods. Also included in here is the pre-made methods owned by the Core. Their names are relatively self explanatory, but here's a brief overview:
+`/myCore/Core.(hpp/cpp)` is where the user can create `Scenes` and their game. Also included in here is the pre-made methods owned by the `Core`. Their names are relatively self explanatory, but here's a brief overview:
 
 `Core(){};` - This is the constructor of the Core, it's not advised to use this to initialise variables or objects in here, use _Setup_.
 
-`void setup();` - This method is run only once at the beginning of the program, use it to build scenes, enitities etc.
+`void setup();` - This method is run only once at the beginning of the program, use it to build `Scenes`.
 
-`void update();` - This method is run every frame before _draw_, use this to update your scenes.
+`void update();` - This method is run every frame before _draw_, not used with ECS.
 
-`void draw();` - This method is run after _update_ every frame. This is where you should draw your scenes.
+`void draw();` - This method is run after _update_ every frame, not used with ECS.
 
 `void exitCalled();` - This method isn't in the examples, but it will be called when the 'esc' or 'Escape' key is pressed during a frame.
 
 ***
 
-`/myComponents/exampleComponent.(hpp/cpp)` This is an example component, it will add a force to the entity it is attached to when directional keys are pressed.
+`/myComponents/Entities/RigidBodyMove.(hpp/cpp)` - This is an example `Component` to be attached to an `Entity`, it will add a force to the `Entity` it is attached to when directional keys are pressed.
 
+`/myComponents/Entities/TransformMove.(hpp/cpp)` - This is an example of moving an `Entity` without a `RigidBody`.
 
-
+`/myComponents/Tiles/exampleTileComponent.(hpp/cpp)` - This is an example of a `TileComponent` that is attached to a `Tile`.
