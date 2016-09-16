@@ -10,18 +10,26 @@ Using `Runner::getWidth()` and `Runner::getHeight()` to get the window width and
 
 When inside a Component attached to an Entity you can access other Entities within the same Scene using their unique identifier.
 
+```C++
     getScene()->findEntity("name");
+```
 
 This will return an Entity* if it exists.
 
 ### Resource Manager
 
-Mentioned throughout the wiki is usage of the Resource Manager, this is a special class that can be used to re-use textures without using up lots of memory.
+Mentioned throughout the wiki is usage of the `ResourceManager`, this is a special class that can be used to re-use textures without using up lots of memory.
 
-Classes where you'll be doing your programming will have a reference to the ResourceManager. To add a texture in Core simply use:
+Classes where you'll be doing your programming will have a reference to the `ResourceManager`. To add a texture in `Core` simply use:
 
+```C++
     int textureID = resourceManager->addTexture("path.png");
+```
 
-It's reccomended that you addTextures inside the Core setup.
+It's reccomended that you `addTextures` inside the `Core` setup.
 
-Tiles and Sprites take textureIDs, returned by the addTexture() method, to set what they will draw.
+Note that you cannot load in two images with the same name, this is by design. Once an image called `path.png` has been loaded, other requests to do so will return the already loaded textureID.
+
+`Tiles` and `Sprites` take textureIDs (and less preferably path names), returned by the addTexture() method. This will set what they will draw.
+
+There are various ways to retrieve the data from the `ResourceManager` however these arn't designed for general use. See the indepth documentation for how to do this.
