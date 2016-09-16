@@ -19,11 +19,15 @@ This, for example, can be used in any file and any directory in `/gamesrc/`.
 
 `main.cpp` is where you setup your window size, title and desired maximum framerate (coming soon).
 
+```C++
     Runner(int width, int height, int frameRate, const char* title, new Core);`
+```
 
 Use the that constructor template. Eg.
 
+```C++
     Runner(720, 480, 30, "My Awesome Program", new Core);
+```
 
 ***
 
