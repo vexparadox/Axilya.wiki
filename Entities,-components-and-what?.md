@@ -16,12 +16,10 @@ To create a scene you simply need to:
 ```C++
     Scene s;
 ```
-
-And call these in Core::update() and Core::draw() respectively.
+You must now make sure the `Runner` class knows about the `Scene` we've just created.
 
 ```C++
-    s->update();
-    s->draw();
+    Runner::setCurrentScene(s);
 ```
 
 They take no parameters.
