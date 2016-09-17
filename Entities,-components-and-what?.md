@@ -22,7 +22,25 @@ You must now make sure the `Runner` class knows about the `Scene` we've just cre
     Runner::setCurrentScene(s);
 ```
 
-They take no parameters.
+# Scene Files
+
+`SceneFiles` are pre-made `Scenes` formatted in an XML file. These will one day be created by a special program, but for the moment they are hand written.
+
+They contain a list of `Entities` with all their properties. This saves you from doing lots of hard coding and recompiling for small changes.
+
+You can see an example of a `SceneFile` inside the `/data/` folder of this repository.
+
+They don't currently support custom `Components`.
+
+You can load a `SceneFile` by using:
+
+```C++
+    s->parseSceneFile("SceneFile.xml");
+```
+
+Remember that all file paths in closedFrameworks are prefixed with `data/`.
+
+To setup `Scenes` without `SceneFiles`, follow the parts covered in `Entities` below.
 
 # Entities
 
@@ -31,6 +49,8 @@ Entity is a broad and philosophical term that basically means `a thing`.
 In CF, each of these things have other mini-things attached to them, these are called Components. Entities, at creation, only contain a few simple Components like Transform and Animator. We'll cover the Animator when we talk about Sprites.
 
 The Transform is automatically created for you when you make a new Entity.
+
+To manually make new `Entity` and add it to a `Scene`, follow below:
 
 ```C++
     Entity* e = new Entity("name", 100, 100, 50, 50);
