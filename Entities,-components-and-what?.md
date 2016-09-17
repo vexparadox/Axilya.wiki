@@ -16,6 +16,7 @@ To create a scene you simply need to:
 ```C++
     Scene s;
 ```
+
 You must now make sure the `Runner` class knows about the `Scene` we've just created.
 
 ```C++
