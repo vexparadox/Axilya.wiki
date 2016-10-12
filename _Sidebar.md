@@ -1,18 +1,18 @@
-### [Home](https://github.com/vexparadox/cFMake/wiki)
+### [Home](https://github.com/vexparadox/Axilya/wiki)
 The landing page
-### [Getting Started](https://github.com/vexparadox/cFMake/wiki/Getting-Started)
+### [Getting Started](https://github.com/vexparadox/Axilya/wiki/Getting-Started)
 A brief overview of how things are laid out
-### [Entities, components and what?](https://github.com/vexparadox/cFMake/wiki/Entities,-components-and-what%3F)
+### [Entities, components and what?](https://github.com/vexparadox/Axilya/wiki/Entities,-components-and-what%3F)
 An explanation of what ECS is and how to use it
-### [Sprites and animations](https://github.com/vexparadox/cFMake/wiki/Sprites)
+### [Sprites and animations](https://github.com/vexparadox/Axilya/wiki/Sprites)
 How to add Sprites and Animations to Entities
-### [User Input](https://github.com/vexparadox/cFMake/wiki/User-Inputs)
+### [User Input](https://github.com/vexparadox/Axilya/wiki/User-Inputs)
 How to get the status of the Keyboard and Mouse
-### [So you want Graphics?](https://github.com/vexparadox/cFMake/wiki/So-you-want-Graphics%3F)
+### [So you want Graphics?](https://github.com/vexparadox/Axilya/wiki/So-you-want-Graphics%3F)
 How to draw stuff without ECS!
-### [Types and where to find them](https://github.com/vexparadox/cFMake/wiki/Types-and-where-to-find-them)
-Some different non-ECS types in cF
-### [Useful things to know](https://github.com/vexparadox/cFMake/wiki/Useful-things-to-know)
-Some useful methods and variables in cF
-### [Dependencies](https://github.com/vexparadox/cFMake/wiki/Dependencies)
-The technical dependencies of cF
+### [Types and where to find them](https://github.com/vexparadox/Axilya/wiki/Types-and-where-to-find-them)
+Some different non-ECS types in Axilya
+### [Useful things to know](https://github.com/vexparadox/Axilya/wiki/Useful-things-to-know)
+Some useful methods and variables in Axilya
+### [Dependencies](https://github.com/vexparadox/Axilya/wiki/Dependencies)
+The technical dependencies of Axilya

@@ -1,4 +1,4 @@
-## Dependencies of closedFrameworks
+## Dependencies of Axilya
 The three main libraries that the framework uses are SOIL, GLFW3 and libDrawText. It's expected that you have the base OSX frameworks and they're in the correct place.
 
 ### libDrawText:
