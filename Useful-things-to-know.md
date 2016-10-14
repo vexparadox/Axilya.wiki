@@ -1,4 +1,4 @@
-Here are some useful things you can do in closedFrameworks.
+Here are some useful things you can do in Axilya.
 
 ***
 

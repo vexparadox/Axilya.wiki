@@ -1,8 +1,8 @@
 So now you want to draw something on your window! 
 
-These don't strictly fit into the new Entity Component System but they are still included with closedFrameworks.
+These don't strictly fit into the new Entity Component System but they are still included with Axilya.
 
-Note that if you don't have `using namespace Graphics;` you will have to prefix these methods with `Graphics::` and you will have to `#include "CoreMain.h` if you've made you own files.
+Note that if you don't have `using namespace Graphics;` you will have to prefix these methods with `Graphics::` and you will have to `#include <CoreMain.h>` if you've made you own files.
 
 All methods that draw things must be called in the `draw()` portion of the game loop.
 
@@ -13,7 +13,7 @@ All methods that draw things must be called in the `draw()` portion of the game 
 ***
 
 # Colours
-Colour objects in closedFrameworks hold 4 float values ranging from 0-255: red, green, blue and alpha. These should technically be covered under Types, but here's how to create one.
+Colour objects in Axilya hold 4 float values ranging from 0-255: red, green, blue and alpha. These should technically be covered under Types, but here's how to create one.
 
 	Colour c(0, 0, 0, 255);
 
@@ -70,7 +70,7 @@ A complex shape that can be expensive to draw, avoid using them in large numbers
 * A x,y pair, radius
 
 ### Triangles
-The easiest shape for closedFrameworks to draw, go wild with these.
+The easiest shape for Axilya to draw, go wild with these.
 
     void drawTriangle(Triangle t);
     void drawTriangle(Math::Vector2D v1, Math::Vector2D v2, Math::Vector2D v3);
@@ -90,7 +90,7 @@ These allows you to draw any shape you please!
 * A std::vector of Vectors, each one is a point on the polygon
 
 # Images
-Probably the most useful drawing tool in closedFrameworks. To draw an image you must have an Image object and a ".png" file in the data/ folder. 
+Probably the most useful drawing tool in Axilya. To draw an image you must have an Image object and a ".png" file in the data/ folder. 
 
 	Image i;
 	Image i("file path/img.png");

@@ -8,4 +8,8 @@ Take a look inside the `/gamesrc/` directory, here you will find and make the fi
 
 If you've cloned the main repository you'll find lots of example code, this will be explained in Getting Started.
 
+If you've downloaded from the website you'll have a library version, this means faster compilation times and a smaller download. You'll have a blank `engineCore.cpp/hpp` in your `/gamesrc/` directory and a bunch of library header files in the `/axsrc/` directory.
+
+The only header file you'll have to worry about including is `CoreMain.h`.
+
 See Getting Started to learn more or Dependencies to see how to get setup.

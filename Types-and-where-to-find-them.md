@@ -1,4 +1,4 @@
-In closedFrameworks there are several Types or pre-defined objects that will come in handy.
+In Axilya there are several Types or pre-defined objects that will come in handy.
 
 You will have to `#include <CoreMain.h>` if you've made you own files.
 
@@ -14,7 +14,7 @@ Vectors are a type of container class that hold either 2 or 3 float values. They
 
 Vectors can be added, subtracted, multiplied and divided by eachother or floats. When using floats, it will apply the action to all the data stored in the Vector.
 ### 2D Vector
-The 2D Vector is used throughout closedFrameworks and is an incredibly useful tool when making games.
+The 2D Vector is used throughout Axilya and is an incredibly useful tool when making games.
 
 	Vector2D v;
 	Vector2D v(4, 5);
@@ -22,7 +22,7 @@ The 2D Vector is used throughout closedFrameworks and is an incredibly useful to
 You can either create a 2D Vector blank, this will give it two 0's, or you can create them with values.
 
 ### 3D Vector
-The 3D Vector is used less than the 2D Vector in closedFrameworks because of the 2D nature of the framework. However, it's still a useful tool to have.
+The 3D Vector is used less than the 2D Vector in Axilya because of the 2D nature of the framework. However, it's still a useful tool to have.
 
 	Vector3D v;
 	Vector3D v(5, 2, 3);

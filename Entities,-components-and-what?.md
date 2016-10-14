@@ -39,7 +39,7 @@ You can load a `SceneFile` by using:
     s->parseSceneFile("SceneFile.xml");
 ```
 
-Remember that all file paths in closedFrameworks are prefixed with `data/`.
+Remember that all file paths in Axilya are prefixed with `data/`.
 
 To setup `Scenes` without `SceneFiles`, follow the parts covered in `Entities` below.
 
