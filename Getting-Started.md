@@ -33,11 +33,11 @@ Use the that constructor template. Eg.
 
 `/myCore/engineCore.(hpp/cpp)` is where the user can create `Scenes` and their game. Also included in here is the pre-made methods owned by the `Core`. Their names are relatively self explanatory, but here's a brief overview:
 
-`Core(){};` - This is the constructor of the Core, it's not advised to use this to initialise variables or objects in here, use _Setup_.
-
 `void setup();` - This method is run only once at the beginning of the program, use it to build `Scenes`.
 
 ## Optional Methods
+
+`Core(){};` - This is the constructor of the Core, it's not advised to use this to initialise variables or objects in here, use _Setup_.
 
 `void update();` - This method is run every frame before _draw_, not used with ECS.
 
