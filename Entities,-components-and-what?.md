@@ -74,8 +74,8 @@ A `Component`, by definition, is a part or element of a larger whole and in clos
 An example of creating your own can be seen in `myComponents/Entities/RigidBodyMove` in the `/gamesrc/` directory. To define your own component you can set them up as follows:
 
 ```C++
-    #include "../../CoreMain.h"
-    class myComponent : public Component{
+    #include <CoreMain.h>
+    class myComponent : public CustomComponent<myComponent>{
     public:
     void start(); // Use to setup variables
     void update(); // called every frame, use for logic
@@ -88,6 +88,8 @@ An example of creating your own can be seen in `myComponents/Entities/RigidBodyM
 ```
 
 This is your class decleration. You can put your Component's instructions in the `void update()` definition.
+
+Remember that all files in the `/gamesrc/` directory can be included with `<system>` tags.
 
 Note that you don't have to implement all of the virtual methods `Component` gives you.
 
