@@ -67,6 +67,36 @@ Right now `e`, our entity, doesn't belong to `Scene` yet so nothing will change 
 
 Trusting that you've added the `Scene`'s update and draw to your loop you will now see a black rectangle on your screen!
 
+## Instantiating
+
+You may want to create `Entities` during the game's "runtime". Shooting bullets is a good example of this. 
+
+Currently you can create copies of `Entities` in the `Scene`, soon there will be a `PrefabManager`. This will allow the creation of Entities in a pure data sense, this means you can pre-make a `Entity` with all the "Bullet" components attached and dispatch them during the game.
+
+Instantiating from a `Component`:
+
+```C++
+    Entity* copy = owner->getScene()->instantiate("copy_name", owner);
+```
+
+This will create a copy of the `Entity` this `Component` is attached to with the name "copy_name" and place it into the scene the `owner` is in.
+
+This works best with objects that randomly move, particles for example.
+
+Instantiating during setup:
+
+```C++
+    scene->instantiate("copy_name", otherEntity, new Transform(30, 30, 50, 50));
+```
+
+This will create a copy of `otherEntity` with an `x, y` of `30, 30` and `width, height` of `50, 50` and place it into `scene`.
+
+Making a copy of `otherEntity` means it's `Components`, `Animator`, and `active` status are copied. 
+
+Note that when `Components` are copied, the state of their data isn't copied. They act like new.
+
+You can implement a "deep copy" of the `Component` by implementing your own `clone()` method. See `RigidBody.cpp/hpp` in `/axsrc/` for an example of this.
+
 # Components
 
 A `Component`, by definition, is a part or element of a larger whole and in closedFrameworks they work in a similar way. Each `Entity` holds a set of `Components` that each do different things each update loop. Some are preset and pre-defined like `Transform` or `RigidBody` but it's easy to create your own!
