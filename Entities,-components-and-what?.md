@@ -102,7 +102,23 @@ This will create a copy of `otherEntity` with an `x, y` of `30, 30` and `width, 
 
 ### From Prefab Manager
 
-Coming soon!
+The `PrefabManager` is a system for saving `Entity Data` to a string. This means the `Entity` is acting like a template or what we call a `Prefab`.
+
+It's reccomended you load the `Prefabs` during the Setup phase.
+
+```C++
+    Entity* entityPointer = new Entity("my_prefab", 50, 50, 100, 100);
+    entityPointer->addCollider(new BoxCollider());
+    prefabManager->addPrefab(entityPointer);
+```
+
+The `PrefabManager` is now storing the data for use later. We can use the following to get the `Prefab` and Instantiate it.
+
+```C++
+    scene->instantiate("my_prefab_one", prefabManager->getPrefab("my_prefab"));
+```
+
+You'll now see a copy of the "my_prefab" in your scene!
 
 # Components
 
