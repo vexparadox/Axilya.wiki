@@ -73,6 +73,15 @@ You may want to create `Entities` during the game's "runtime". Shooting bullets 
 
 Currently you can create copies of `Entities` in the `Scene`, soon there will be a `PrefabManager`. This will allow the creation of Entities in a pure data sense, this means you can pre-make a `Entity` with all the "Bullet" components attached and dispatch them during the game.
 
+Instantiating from an Entity or Prefab means it's `Components`, `Animator`, and `active` status are copied. 
+
+Note that when `Components` are copied, the state of their data isn't copied. They act like new.
+
+You can implement a "deep copy" of the `Component` by implementing your own `clone()` method. See `RigidBody.cpp/hpp` in `/axsrc/` for an example of this.
+
+
+### From Entity
+
 Instantiating from a `Component`:
 
 ```C++
@@ -91,11 +100,9 @@ Instantiating during setup:
 
 This will create a copy of `otherEntity` with an `x, y` of `30, 30` and `width, height` of `50, 50` and place it into `scene`.
 
-Making a copy of `otherEntity` means it's `Components`, `Animator`, and `active` status are copied. 
+### From Prefab Manager
 
-Note that when `Components` are copied, the state of their data isn't copied. They act like new.
-
-You can implement a "deep copy" of the `Component` by implementing your own `clone()` method. See `RigidBody.cpp/hpp` in `/axsrc/` for an example of this.
+Coming soon!
 
 # Components
 
