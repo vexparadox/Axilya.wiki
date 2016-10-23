@@ -49,9 +49,9 @@ To setup `Scenes` without `SceneFiles`, follow the parts covered in `Entities` b
 
 Entity is a broad and philosophical term that basically means `a thing`.
 
-In CF, each of these things have other mini-things attached to them, these are called Components. Entities, at creation, only contain a few simple Components like Transform and Animator. We'll cover the Animator when we talk about Sprites.
+In Axilya, each of these things have other mini-things attached to them, these are called `Components`. `Entities`, at creation, only contain a few simple `Components` like `Transform` and `Animator`. We'll cover the `Animator` when we talk about `Sprites`.
 
-The Transform is automatically created for you when you make a new Entity.
+The `Transform` is automatically created for you when you make a new `Entity`.
 
 To manually make new `Entity` and add it to a `Scene`, follow below:
 
