@@ -71,7 +71,7 @@ Trusting that you've added the `Scene`'s update and draw to your loop you will n
 
 ## The GameMaster
 
-The `GameMaster` is an Entity that's given a special place in the scene, this means we can get instant access to it from anywhere!
+The `GameMaster` is an `Entity` that's given a special place in the scene, this means we can get instant access to it from anywhere!
 
 The point of a `GameMaster` is to do things like keep score, end the game, start new sequences etc...
 
@@ -97,7 +97,7 @@ The gameMaster is now set! You can access it like so:
     s->getGameMaster();
 ```
 
-It's reccomended you add some `Component` to the `GameMaster` that help control the game flow, see the tutorials or example code in the repository.
+It's reccomended you add some `Components` to the `GameMaster` that help control the game flow, see the tutorials or example code in the repository.
 
 ## Instantiating
 
