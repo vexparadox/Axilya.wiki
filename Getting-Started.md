@@ -14,11 +14,13 @@ If you're using the framework styles code you can make full use of all of the me
 Example of the two types of code are available in the Axilya repository, `frameworkCore.(hpp/cpp)` shows the framework and `engineCore.(hpp/cpp)` shows the engine.
 
 ### Compiling
-To compile, run `make` on the base directory of Axilya. The compiled program should now launch with the example program!
+To compile, run `make` on the base directory of Axilya. The compiled program should now launch with the example program (or blank window with release)!
 
-The Makefile uses custom directory inputs, that means that any header file in `/gamesrc/` can be included using system tags:
+The Makefile uses custom directory inputs, that means that any header file in `/gamesrc/**` can be included using system tags:
 
+```C++
     #include <CoreMain.h>
+```
 
 This, for example, can be used in any file and any directory in `/gamesrc/`.
 
@@ -33,7 +35,7 @@ This, for example, can be used in any file and any directory in `/gamesrc/`.
 `main.cpp` is where you setup your window size, title and desired maximum framerate (coming soon).
 
 ```C++
-    Runner(int width, int height, int frameRate, const char* title, new Core);`
+    Runner(int width, int height, int frameRate, const char* title, BaseCore* core);`
 ```
 
 Use the that constructor template. Eg.
@@ -60,7 +62,7 @@ Use the that constructor template. Eg.
 
 `void exitCalled();` - This method isn't in the examples, but it will be called when the 'esc' or 'Escape' key is pressed during a frame. 
 
-***
+### Example Code
 
 `/myComponents/Entities/RigidBodyMove.(hpp/cpp)` - This is an example `Component` to be attached to an `Entity`, it will add a force to the `Entity` it is attached to when directional keys are pressed.
 
