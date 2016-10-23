@@ -14,7 +14,7 @@ Inside of each `Scene` is an update and draw loop that goes as follows. The `Wor
 To create a scene you simply need to:
 
 ```C++
-    Scene s;
+    Scene* s = new Scene();
 ```
 
 You must now make sure the `Runner` class knows about the `Scene` we've just created.
@@ -68,6 +68,36 @@ Right now `e`, our entity, doesn't belong to `Scene` yet so nothing will change 
 ```
 
 Trusting that you've added the `Scene`'s update and draw to your loop you will now see a black rectangle on your screen!
+
+## The GameMaster
+
+The `GameMaster` is an Entity that's given a special place in the scene, this means we can get instant access to it from anywhere!
+
+The point of a `GameMaster` is to do things like keep score, end the game, start new sequences etc...
+
+To create a `GameMaster` do as follows:
+
+```C++
+    Entity* gameMaster = new Entity("game_master");
+```
+
+This creates and `Entity` which has no transform information and the name "game_master". 
+
+Note that making `Entities` like this will set it's draw type to NONE. This doesn't matter for the `GameMaster` as it's never drawn.
+
+We can now add this to the `Scene`:
+
+```C++
+    s->setGameMaster(gameMaster);
+```
+
+The gameMaster is now set! You can access it like so:
+
+```C++
+    s->getGameMaster();
+```
+
+It's reccomended you add some `Component` to the `GameMaster` that help control the game flow, see the tutorials or example code in the repository.
 
 ## Instantiating
 
