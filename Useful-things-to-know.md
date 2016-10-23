@@ -16,6 +16,16 @@ When inside a Component attached to an Entity you can access other Entities with
 
 This will return an Entity* if it exists.
 
+### Shutdown?
+
+You can shutdown an Axilya game anytime using:
+
+```C++
+	Runner::shutdown();
+```
+
+This will cleanup the active scene and handle the window for you.
+
 ### Resource Manager
 
 Mentioned throughout the wiki is usage of the `ResourceManager`, this is a special class that can be used to re-use textures without using up lots of memory.

@@ -1,5 +1,18 @@
 Getting started is as easy as editing the files in the `/gamesrc/` directory. You will never have to edit files outside of here so it's recomended you use this directory for your project folder in Sublime, Atom etc.
 
+Depending what version you've downloaded (repo/release) you may or may not have some of files mentioned here.
+***
+
+### What is a Core?
+
+A Core is like your `main` class. This is a class that inherits from `BaseCore` and can implement all the methods that Axilya will call. These include `draw` and `update` as an example.
+
+If you're using the engine styled code you'll only really have to worry about the `Setup` method, this is where you'll build your `Entities` and `Scenes`. 
+
+If you're using the framework styles code you can make full use of all of the methods.
+
+Example of the two types of code are available in the Axilya repository, `frameworkCore.(hpp/cpp)` shows the framework and `engineCore.(hpp/cpp)` shows the engine.
+
 ### Compiling
 To compile, run `make` on the base directory of Axilya. The compiled program should now launch with the example program!
 
@@ -33,9 +46,11 @@ Use the that constructor template. Eg.
 
 `/myCore/engineCore.(hpp/cpp)` is where the user can create `Scenes` and their game. Also included in here is the pre-made methods owned by the `Core`. Their names are relatively self explanatory, but here's a brief overview:
 
+## Engine Methods
+
 `void setup();` - This method is run only once at the beginning of the program, use it to build `Scenes`.
 
-## Optional Methods
+## Non-Engine Methods
 
 `Core(){};` - This is the constructor of the Core, it's not advised to use this to initialise variables or objects in here, use _Setup_.
 
@@ -43,7 +58,7 @@ Use the that constructor template. Eg.
 
 `void draw();` - This method is run after _update_ every frame, not used with ECS.
 
-`void exitCalled();` - This method isn't in the examples, but it will be called when the 'esc' or 'Escape' key is pressed during a frame.
+`void exitCalled();` - This method isn't in the examples, but it will be called when the 'esc' or 'Escape' key is pressed during a frame. 
 
 ***
 

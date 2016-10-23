@@ -23,6 +23,8 @@ You must now make sure the `Runner` class knows about the `Scene` we've just cre
     Runner::setCurrentScene(s);
 ```
 
+Note that the only scene Axilya will clean up when shutting down is the one you've set to current.
+
 # Scene Files
 
 `SceneFiles` are pre-made `Scenes` formatted in an XML file. These will one day be created by a special program, but for the moment they are hand written.
