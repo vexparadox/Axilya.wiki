@@ -4,7 +4,7 @@ Depending what version you've downloaded (repo/release) you may or may not have 
 ***
 
 ## Compiling
-To compile, run `make` on the base directory of Axilya. The compiled program should now launch with the example program (or blank window with release)!
+To compile (once you've downloaded the depencies), run `make` on the base directory of Axilya. The compiled program should now launch with the example program (or blank window with release)!
 
 The Makefile uses custom directory inputs, that means that any header file in `/gamesrc/**` can be included using system tags:
 

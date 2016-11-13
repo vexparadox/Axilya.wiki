@@ -1,14 +1,22 @@
-## Dependencies of Axilya
-The three main libraries that the framework uses are SOIL, GLFW3 and libDrawText. It's expected that you have the base OSX frameworks and they're in the correct place.
+# Dependencies of Axilya
+There's currently only a single dependency for Axilya, SDL2.
 
-### libDrawText:
-The static library is included in the repo.
+## Linux (Ubuntu):
+Although only tested on Ubuntu based systems this should work regardless.
 
-### GLFW3:
-It's included with the repo
+To install SDL2, use apt-get.
 
-### SOIL:
-You'd never guess... it's in the repo.
+```Bash
+	sudo apt-get install libsdl2-dev
+```
+You should now be able to build using "make".
 
-### Setting up
-Make sure you have "make" installed, this comes with Apple's development tools, then use Terminal to CD to the base directory and enter the "make" command. The base framework will build and a blank window should appear.
+## OSX:
+To install SDL2, use the download available on the [website](https://www.libsdl.org/download-2.0.php).
+
+You need to Runtime Binary version, copy the SDL2.framework folder inside the .dmg to "/Library/Frameworks/".
+
+You can now build using "make".
+
+## Windows:
+Coming soon!
