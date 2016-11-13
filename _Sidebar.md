@@ -1,5 +1,7 @@
 ### [Home](https://github.com/vexparadox/Axilya/wiki)
 The landing page
+### [Dependencies](https://github.com/vexparadox/Axilya/wiki/Dependencies)
+The technical dependencies of Axilya
 ### [Getting Started](https://github.com/vexparadox/Axilya/wiki/Getting-Started)
 A brief overview of how things are laid out
 ### [Entities, components and what?](https://github.com/vexparadox/Axilya/wiki/Entities,-components-and-what%3F)
@@ -14,5 +16,3 @@ How to draw stuff without ECS!
 Some different non-ECS types in Axilya
 ### [Useful things to know](https://github.com/vexparadox/Axilya/wiki/Useful-things-to-know)
 Some useful methods and variables in Axilya
-### [Dependencies](https://github.com/vexparadox/Axilya/wiki/Dependencies)
-The technical dependencies of Axilya
