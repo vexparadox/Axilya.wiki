@@ -6,7 +6,7 @@ To install SDL2, use the download available on the [website](https://www.libsdl.
 
 You need to Runtime Binary version.
 
-Copy the 'SDL2.framework' file inside the '.dmg' to '/Library/Frameworks/'.
+Copy the `SDL2.framework` file inside the `.dmg` to `/Library/Frameworks/`.
 
 You can now build using "make".
 
