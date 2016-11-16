@@ -4,7 +4,7 @@ Most of the time you don't want little coloured squares to represent your Entiti
 
 # Sprites
 
-`Sprite` is an abstract class that controls the drawing code. Each `Entity` has their own `Animator` which can store lots of different types of Sprites and switch between them on the fly.
+`Sprite` is an abstract class that controls the drawing code. Each `Entity` has their own `Renderer` which can store lots of different types of Sprites and switch between them on the fly.
 
 You don't have to worry about this, unless you want to, you just have to create sprites, attach them and swap between them to fit your own game!
 
@@ -23,7 +23,7 @@ A quick overview of what's happening here is as follows:
 
 - We then create a new `StaticSprite` with the name "man_stand1" and a filename "man_stand1.png"
 
-- We can now add the `StaticSprite` to a predefined `Entity`'s Animator. This `Sprite` will now be drawn in place of a rectangle.
+- We can now add the `StaticSprite` to a predefined `Entity`'s Renderer. This `Sprite` will now be drawn in place of a rectangle.
 
 To see how to swap which sprite is being displayed, see Swapping Sprites.
 
@@ -52,7 +52,7 @@ Let's go through what's happening here.
 
 - We now add the Sprite to the `manEntity`.
 
-When the game runs, you'll see the animator cycling through the 4 textures we've added.
+When the game runs, you'll see the renderer cycling through the 4 textures we've added.
 
 You'll notice it will loop continuously and will have "replaced" any previous sprites we've added to this Entity.
 
