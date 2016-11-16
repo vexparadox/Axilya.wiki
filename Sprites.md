@@ -16,7 +16,7 @@ To create and attach a `StaticSprite` to an `Entity` follow below in your `Core:
 
 ```C++
     StaticSprite* standingSprite = new StaticSprite("man_stand1", "man_stand1.png");
-    manEntity->getAnimator()->addSprite(standingSprite);
+    manEntity->getRenderer()->addSprite(standingSprite);
 ```
 
 A quick overview of what's happening here is as follows:
@@ -39,7 +39,7 @@ To create and attach an `AnimatedSprite` to an `Entity` follow below in your `Co
     runningSprite->addTexture("man_run_right2.png");
     runningSprite->addTexture("man_run_right3.png");
     runningSprite->addTexture("man_run_right4.png");
-    manEntity->getAnimator()->addSprite(runningSprite);
+    manEntity->getRenderer()->addSprite(runningSprite);
 ```
 
 Let's go through what's happening here.
@@ -68,9 +68,9 @@ Inside of the `update` method of a `Component` that's attached to an `Entity` th
 
 ```C++
     if(Input::getKey("Right")){
-    owner->getAnimator()->setSprite("man_run_right");
+    owner->getRenderer()->setSprite("man_run_right");
     }else{
-    owner->getAnimator()->setSprite("man_stand1");
+    owner->getRenderer()->setSprite("man_stand1");
     }
 ```
 
