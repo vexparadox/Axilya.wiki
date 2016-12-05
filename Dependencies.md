@@ -13,12 +13,19 @@ You can now build using "make".
 ## Linux (Ubuntu):
 Although only tested on Ubuntu based systems this should work regardless.
 
-To install SDL2, use apt-get.
+To install SDL2.0.5, download the tarball from the [website](https://www.libsdl.org/download-2.0.php) and install.
 
 ```Bash
-	sudo apt-get install libsdl2-dev
+	curl https://www.libsdl.org/release/SDL2-2.0.5.tar.gz -o sdl2.tar.gz
+	tar -xzvf sdl2.tar.gz
+	cd SDL2-2.0.5
+	./configure
+	make install
 ```
-You should now be able to build using "make".
+
+Note the commands above may not work 1:1 on your machine, copy and paste at your own risk!
+
+You should now be able to build Axilya using "make".
 
 ## Windows:
 Coming soon!
