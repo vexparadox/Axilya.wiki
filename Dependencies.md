@@ -1,5 +1,5 @@
 # Dependencies of Axilya
-There's currently only a single dependency for Axilya, SDL2.
+There's currently only a single dependency for Axilya, SDL2. Specifically SDL 2.0.5+
 
 ## OSX:
 To install SDL2, use the download available on the [website](https://www.libsdl.org/download-2.0.php).
