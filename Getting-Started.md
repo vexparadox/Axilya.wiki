@@ -10,4 +10,6 @@ This process will take a while, once it's complete Axilya and the correct versio
 
 You can now start creating your own projects! Take a look inside the `Examples` directory for code ranging from completely beginner to intermediate. There's also an xCode example that can be copied.
 
+The library acts like a normal C styled library, just call the methods and it will work.
+
 There's a slightly outdated video on how to build Pong here: https://youtu.be/XdecnBUMr_I
