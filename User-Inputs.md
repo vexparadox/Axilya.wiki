@@ -50,54 +50,54 @@ Note that these methods are only called if a Collider is present.
 
 | Name  | Identifier  | Values | Notes |
 |:-:|:-:|:-:|:-:|
-|   | SPACE  |   |   |
-|   | A  | 0-1  |   |
-|   | B  | 0-1  |   |
-|   | C  | 0-1  |   |
-|   | D  | 0-1  |   |
-|   | E  | 0-1  |   |
-|   | F  | 0-1  |   |
-|   | G  | 0-1  |   |
-|   | H  | 0-1  |   |
-|   | I  | 0-1  |   |
-|   | J  | 0-1  |   |
-|   | K  | 0-1  |   |
-|   | L  | 0-1  |   |
-|   | M  | 0-1  |   |
-|   | N  | 0-1  |   |
-|   | O  | 0-1  |   |
-|   | P  | 0-1  |   |
-|   | Q  | 0-1  |   |
-|   | E  | 0-1  |   |
-|   | S  | 0-1  |   |
-|   | T  | 0-1  |   |
-|   | U  | 0-1  |   |
-|   | V  | 0-1  |   |
-|   | W  | 0-1  |   |
-|   | X  | 0-1  |   |
-|   | Y  | 0-1  |   |
-|   | Z  | 0-1  |   |
-|   | 1  | 0-1  |   |
-|   | 2  | 0-1  |   |
-|   | 3  | 0-1  |   |
-|   | 4  | 0-1  |   |
-|   | 5  | 0-1  |   |
-|   | 6  | 0-1  |   |
-|   | 7  | 0-1  |   |
-|   | 8  | 0-1  |   |
-|   | 9  | 0-1  |   |
-|   | RIGHT  | 0-1  |   |
-|   | LEFT  | 0-1  |   |
-|   | DOWN  | 0-1  |   |
-|   | UP  | 0-1  |   |
-|   | ENTER  | 0-1  |   |
-|   | TAB  | 0-1  |   |
-|   | LCTRL  | 0-1  |   |
-|   | LSHIFT  | 0-1  |   |
-|   | LALT  | 0-1  |   |
-|   | RCTRL  | 0-1  |   |
-|   | RALT  | 0-1  |   |
-|   | RSHIFT  | 0-1  |   |
+| Space Key  | SPACE  | 0-1  |   |
+| A Key  | A  | 0-1  |   |
+| B Key  | B  | 0-1  |   |
+| C Key  | C  | 0-1  |   |
+| D Key  | D  | 0-1  |   |
+| E Key  | E  | 0-1  |   |
+| F Key  | F  | 0-1  |   |
+| G Key  | G  | 0-1  |   |
+| H Key  | H  | 0-1  |   |
+| I Key  | I  | 0-1  |   |
+| J Key  | J  | 0-1  |   |
+| K Key  | K  | 0-1  |   |
+| L Key  | L  | 0-1  |   |
+| M Key  | M  | 0-1  |   |
+| N Key  | N  | 0-1  |   |
+| O Key  | O  | 0-1  |   |
+| P Key  | P  | 0-1  |   |
+| Q Key  | Q  | 0-1  |   |
+| R Key  | R  | 0-1  |   |
+| S Key  | S  | 0-1  |   |
+| T Key  | T  | 0-1  |   |
+| U Key  | U  | 0-1  |   |
+| V Key  | V  | 0-1  |   |
+| W Key  | W  | 0-1  |   |
+| X Key  | X  | 0-1  |   |
+| Y Key  | Y  | 0-1  |   |
+| Z Key  | Z  | 0-1  |   |
+| 1 Key  | 1  | 0-1  |   |
+| 2 Key  | 2  | 0-1  |   |
+| 3 Key  | 3  | 0-1  |   |
+| 4 Key  | 4  | 0-1  |   |
+| 5 Key  | 5  | 0-1  |   |
+| 6 Key  | 6  | 0-1  |   |
+| 7 Key  | 7  | 0-1  |   |
+| 8 Key  | 8  | 0-1  |   |
+| 9 Key  | 9  | 0-1  |   |
+| Right Arrow Key  | RIGHT  | 0-1  |   |
+| Left Arrow Key  | LEFT  | 0-1  |   |
+| Down Arrow Key  | DOWN  | 0-1  |   |
+| Up Arrow Key  | UP  | 0-1  |   |
+| Return Key  | ENTER  | 0-1  |   |
+| Tab Key  | TAB  | 0-1  |   |
+| Left Control Key  | LCTRL  | 0-1  |   |
+| Left Shift Key  | LSHIFT  | 0-1  |   |
+| Left Alt Key  | LALT  | 0-1  |   |
+| Right Control Key  | RCTRL  | 0-1  |   |
+| Right Alt Key  | RALT  | 0-1  |   |
+| Right Shift Key  | RSHIFT  | 0-1  |   |
 |   |   |   |   |
 |   |   |   |   |
 |   |   |   |   |
