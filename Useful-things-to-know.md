@@ -4,7 +4,11 @@ Here are some useful things you can do in Axilya.
 
 ### Get the window size
 
-Using `Runner::getWidth()` and `Runner::getHeight()` to get the window width and height.
+Using `AXWindow::getWidth()` and `AXWindow::getHeight()` to get the window width and height.
+
+### Get the display size
+
+Using `AXWindow::getDisplayWidth()` and `AXWindow::getDisplayHeight()` to get the window width and height.
 
 ### Getting other Entities in the same Scene
 
@@ -21,7 +25,7 @@ This will return an Entity* if it exists.
 You can shutdown an Axilya game anytime using:
 
 ```C++
-	Runner::shutdown();
+	AXWindow::shutdown();
 ```
 
 This will cleanup the active scene and handle the window for you.
@@ -36,10 +40,10 @@ Classes where you'll be doing your programming will have a reference to the `Res
     int textureID = resourceManager->addTexture("path.png");
 ```
 
-It's reccomended that you `addTextures` inside the `Core` setup.
+It's reccomended that you `addTextures` before the game loop starts.
 
 Note that you cannot load in two images with the same name, this is by design. Once an image called `path.png` has been loaded, other requests to do so will return the already loaded textureID.
 
 `Tiles` and `Sprites` take textureIDs (and less preferably path names), returned by the addTexture() method. This will set what they will draw.
 
-There are various ways to retrieve the data from the `ResourceManager` however these arn't designed for general use. See the indepth documentation for how to do this.
+There are various ways to retrieve the data from the `ResourceManager` however these arn't designed for general use, it's better to allow the inbuilt components deal with the retrieval.

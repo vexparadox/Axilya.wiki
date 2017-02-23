@@ -12,4 +12,16 @@ You can now start creating your own projects! Take a look inside the `Examples` 
 
 The library acts like a normal C styled library, just call the methods and it will work.
 
+
+## Initialising and running a window
+
+```C++
+	#include <Axilya/AXMain.h>
+	int main(int argv, char* argv[]){
+	AXWindow::init(720, 480, AX_WINDOWED, "My Window");
+
+	return AXWindow::run();
+	}
+```
+
 There's a slightly outdated video on how to build Pong here: https://youtu.be/XdecnBUMr_I

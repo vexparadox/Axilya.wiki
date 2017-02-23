@@ -50,7 +50,7 @@ Note that these methods are only called if a Collider is present.
 
 | Name  | Identifier  | Values |
 |:-:|:-:|:-:|:-:|
-| Space Key  | SPACE  | 0-1  |
+| Space Bar Key  | SPACE  | 0/1  |
 | A Key  | A  | 0/1  |   
 | B Key  | B  | 0/1  |   
 | C Key  | C  | 0/1  |  
