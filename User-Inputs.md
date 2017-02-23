@@ -98,27 +98,27 @@ Note that these methods are only called if a Collider is present.
 | Right Control Key  | RCTRL  | 0-1  |   |
 | Right Alt Key  | RALT  | 0-1  |   |
 | Right Shift Key  | RSHIFT  | 0-1  |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
-|   |   |   |   |
+| Game Controller1's A Button | GC1_A  | 0-1  |   |
+| Game Controller1's B Button  | GC1_B  | 0-1  |   |
+| Game Controller1's X Button  | GC1_X  | 0-1  |   |
+| Game Controller1's Y Button  | GC1_Y  | 0-1  |   |
+| Game Controller1's Back Button  | GC1_BACK  | 0-1  |   |
+| Game Controller1's Guide Button  | GC1_GUIDE  | 0-1  |   |
+| Game Controller1's Start Button  | GC1_START  | 0-1  |   |
+| Game Controller1's Left Stick Button  | GC1_LEFTSTICK  | 0-1  | Game Controller1's A Button  |
+| Game Controller1's Right Stick Button  | GC1_RIGHTSTICK  | 0-1  | Game Controller1's A Button  |
+| Game Controller1's Left Shoulder Button  | GC1_LEFTSHOULDER  | 0-1  |   |
+| Game Controller1's Right Shoulder Button  | GC1_RIGHTSHOULDER  | 0-1  |   |
+| Game Controller1's DPad Up  | GC1_DUP  | 0-1  |   |
+| Game Controller1's DPad Down  | GC1_DDOWN  | 0-1  |   |
+| Game Controller1's DPad Left  | GC1_DLEFT  | 0-1  |   |
+| Game Controller1's DPad Right  | GC1_DRIGHT  | 0-1  |   |
+| Game Controller1's Left Stick x value  | GC1_LEFTSTICK_X  | -32768 - 32767  |   |
+| Game Controller1's Left Stick y value  | GC1_LEFTSTICK_Y  | -32768 - 32767  |   |
+| Game Controller1's Right Stick x value  | GC1_RIGHTSTICK_X  | -32768 - 32767  |   |
+| Game Controller1's Right Stick y value  | GC1_RIGHTSTICK_Y  | -32768 - 32767  |   |
+| Game Controller1's Right Trigger value  | GC1_TRIGGERRIGHT  | 0 - 32767  |   |
+| Game Controller1's Left Trigger value  | GC1_TRIGGERLEFT  | 0 - 32767  |   |
 |   |   |   |   |
 |   |   |   |   |
 |   |   |   |   |
