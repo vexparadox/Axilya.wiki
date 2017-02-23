@@ -3,7 +3,7 @@ The landing page
 ### [Dependencies](https://github.com/vexparadox/Axilya/wiki/Dependencies)
 The technical dependencies of Axilya
 ### [Getting Started](https://github.com/vexparadox/Axilya/wiki/Getting-Started)
-A brief overview of how things are laid out
+A brief overview of how to get going
 ### [Entities, components and what?](https://github.com/vexparadox/Axilya/wiki/Entities,-components-and-what%3F)
 An explanation of what ECS is and how to use it
 ### [Sprites and animations](https://github.com/vexparadox/Axilya/wiki/Sprites)

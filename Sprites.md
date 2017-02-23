@@ -31,7 +31,7 @@ To see how to swap which sprite is being displayed, see Swapping Sprites.
 
 `AnimatedSprite` is a type of `Sprite` that's applied to an `Entity` to give it an animation. An animation is simply a cycle of slightly differing images being shown at such speed that it tricks our brain to see motion.
 
-To create and attach an `AnimatedSprite` to an `Entity` follow below in your `Core::setup` method:
+To create and attach an `AnimatedSprite` to an `Entity` follow below where you setup scenes:
 
 ```C++
     AnimatedSprite* runningSprite = new AnimatedSprite("man_run_right", 5);
@@ -67,7 +67,7 @@ Let's say we want to show the `runningSprite` when we press Right and the `stand
 Inside of the `update` method of a `Component` that's attached to an `Entity` that has both of these sprites we can put the following code:
 
 ```C++
-    if(Input::getKey("Right")){
+    if(Input::getValue("RIGHT")){
     owner->getRenderer()->setSprite("man_run_right");
     }else{
     owner->getRenderer()->setSprite("man_stand1");
@@ -78,6 +78,6 @@ Let's go over what's happening.
 
 - We check if the Right arrow key is being pressed.
 
-- If it is, we set the current sprite to "man_run_right". The `AnimatedSprite` we created earlier in Core.
+- If it is, we set the current sprite to "man_run_right". The `AnimatedSprite` we created earlier in the setup.
 
-- If it's not, we set the current sprite to "man_stand1". The `StaticSprite` we created earlier in Core.
+- If it's not, we set the current sprite to "man_stand1". The `StaticSprite` we created earlier in setup.

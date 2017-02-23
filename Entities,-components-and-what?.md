@@ -17,33 +17,13 @@ To create a scene you simply need to:
     Scene* s = new Scene();
 ```
 
-You must now make sure the `Runner` class knows about the `Scene` we've just created.
+You must now make sure the `AXWindow` class knows about the `Scene` we've just created.
 
 ```C++
-    Runner::setCurrentScene(s);
+    AXWindow::setCurrentScene(s);
 ```
 
 Note that the only scene Axilya will clean up when shutting down is the one you've set to current.
-
-# Scene Files
-
-`SceneFiles` are pre-made `Scenes` formatted in an XML file. These will one day be created by a special program, but for the moment they are hand written.
-
-They contain a list of `Entities` with all their properties. This saves you from doing lots of hard coding and recompiling for small changes.
-
-You can see an example of a `SceneFile` inside the `/data/` folder of this repository.
-
-They don't currently support custom `Components`.
-
-You can load a `SceneFile` by using:
-
-```C++
-    s->parseSceneFile("SceneFile.xml");
-```
-
-Remember that all file paths in Axilya are prefixed with `data/`.
-
-To setup `Scenes` without `SceneFiles`, follow the parts covered in `Entities` below.
 
 # Entities
 
@@ -114,10 +94,10 @@ You can implement a "deep copy" of the `Component` by implementing your own `clo
 
 ### From Entity
 
-Instantiating from a `Component`:
+Instantiating from within a `Component`:
 
 ```C++
-    Entity* copy = owner->getScene()->instantiate("copy_name", owner);
+    Entity* copy = getScene()->instantiate("copy_name", owner);
 ```
 
 This will create a copy of the `Entity` this `Component` is attached to with the name "copy_name" and place it into the scene the `owner` is in.
@@ -156,17 +136,19 @@ You'll now see a copy of the "my_prefab" in your scene!
 
 A `Component`, by definition, is a part or element of a larger whole and in closedFrameworks they work in a similar way. Each `Entity` holds a set of `Components` that each do different things each update loop. Some are preset and pre-defined like `Transform` or `RigidBody` but it's easy to create your own!
 
-An example of creating your own can be seen in `myComponents/Entities/RigidBodyMove` in the `/gamesrc/` directory. To define your own component you can set them up as follows:
+An example of creating your own can be seen in `Examples/BasicComponent/`. To define your own component you can set them up as follows:
 
 ```C++
-    #include <CoreMain.h>
+    #include <Axilya/AXMain.h>
     class myComponent : public CustomComponent<myComponent>{
     public:
     void start(); // Use to setup variables
     void update(); // called every frame, use for logic
 
     //These methods are only called if the owner has a Collider
-    void onCollision(Entity* e); // called when another Entity collides with this
+    void onCollision(Entity* e, int direction); // called when another Entity collides with this
+    //or if the direction isn't important
+    void onCollision(Entity* e);
     void onClick(int mouseButton); // called when the Entity is clicked on
     void onHover(); // called when the Entity is hovered over
     };
@@ -174,13 +156,11 @@ An example of creating your own can be seen in `myComponents/Entities/RigidBodyM
 
 This is your class decleration. You can put your Component's instructions in the `void update()` definition.
 
-Remember that all files in the `/gamesrc/` directory can be included with `<system>` tags.
-
 Note that you don't have to implement all of the virtual methods `Component` gives you.
 
 ```C++
     void myComponent::update(){
-    owner->getTransform()->getPos().x += 5;
+    transform->getPos().x += 5;
     }
 ```
 
