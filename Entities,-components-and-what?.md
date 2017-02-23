@@ -161,11 +161,11 @@ Note that you don't have to implement all of the virtual methods `Component` giv
 
 ```C++
     void myComponent::update(){
-    transform->getPos().x += 5;
+    transform->getPosition().x += 5;
     }
 ```
 
-The above will access the Component's owner, then the default made Transform component, then the position stored inside it and increase the x value by 5.
+The above will access the Component's owner, then the default made Transform component, then the position stored inside it and increase the x value by 5. (Note that it's not recomended to move entities this way, see the `moveEntity` method)
 
 `owner` is the Entity that the Component belongs to. Components can store any data and have any methods you like, but only `update()` will be called by the Scene.
 
@@ -175,7 +175,7 @@ There are many useful things you can access inside of a Component. You can get o
     owner->getComponent<OtherComponent>();
 ```
 
-This will return a pointer to the specific OtherComponent that's attached to the `owner` of both your current Component and OtherComponent.
+This will return a pointer to the OtherComponent that's attached to the `owner`, or it will return `nullptr` if it can't be found.
 
 You can also get other Entities which are in the same Scene as your Component's `owner` using the name you've given them.
 
