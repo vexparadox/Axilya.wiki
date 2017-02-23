@@ -34,9 +34,10 @@ This will cleanup the active scene and handle the window for you.
 
 Mentioned throughout the wiki is usage of the `ResourceManager`, this is a special class that can be used to re-use textures without using up lots of memory.
 
-Classes where you'll be doing your programming will have a reference to the `ResourceManager`. To add a texture in `Core` simply use:
+Components where you'll be doing your programming will have a reference to the `ResourceManager`. To use it yourself:
 
 ```C++
+	ResourceManager* resourceManager = ResourceManger::getInstance();
     int textureID = resourceManager->addTexture("path.png");
 ```
 

@@ -89,7 +89,7 @@ Instantiating from an Entity or Prefab means it's `Components`, `Renderer`, and 
 
 Note that when `Components` are copied, the state of their data isn't copied. They act like new.
 
-You can implement a "deep copy" of the `Component` by implementing your own `clone()` method. See `RigidBody.cpp/hpp` in `/axsrc/` for an example of this.
+You can implement a "deep copy" of the `Component` by implementing your own `clone()` method. See `RigidBody.cpp/hpp` in `/src/` for an example of this.
 
 
 ### From Entity
@@ -119,6 +119,7 @@ The `PrefabManager` is a system for saving `Entity Data` to a string. This means
 It's reccomended you load the `Prefabs` during the Setup phase.
 
 ```C++
+    PrefabManager* prefabManager = PrefabManager::getInstance();
     Entity* entityPointer = new Entity("my_prefab", 50, 50, 100, 100);
     entityPointer->addCollider(new BoxCollider());
     prefabManager->addPrefab(entityPointer);
