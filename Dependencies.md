@@ -1,19 +1,27 @@
 # Dependencies of Axilya
-There's currently only a single library needed for Axilya, SDL2. Specifically SDL 2.0.5+
+There's currently only a few libraries needed for Axilya, SDL2 and SDL2_tff. Specifically SDL 2.0.5+
 
-You will need g++ and make.
+You will need g++, make and unzip. All these come default with the OSX xCode tools.
 
 ## OSX:
-Use the make command to install SDL2.0.5
+Use the make command to install SDL2.0.5 and SDL_TTF
 
 ```Shell
 	sudo make sdl
 ```
 
+OR
+
+To install manually, download the .dmg files from :
+https://www.libsdl.org/download-2.0.php
+https://www.libsdl.org/projects/SDL_ttf/
+
+And copy to the /Library/Frameworks/ folder on your machine.
+
 ## Linux (Ubuntu):
 Although only tested on Ubuntu based systems this should work regardless.
 
-Use the make command to install SDL2.0.5
+Use the make command to install SDL2.0.5 and SDL_TTF
 
 ```Shell
 	sudo make sdl
@@ -30,6 +38,7 @@ To install SDL2.0.5 manually, download the tarball from the [website](https://ww
 	./configure
 	make install
 ```
+You can replicate these commands for SDL_TTF at https://www.libsdl.org/projects/SDL_ttf/
 
 Note the commands above may not work 1:1 on your machine, copy and paste at your own risk!
 

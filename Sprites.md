@@ -2,39 +2,39 @@ Most of the time you don't want little coloured squares to represent your Entiti
 
  ***
 
-# Sprites
+# AXSprites
 
-`Sprite` is an abstract class that controls the drawing code. Each `Entity` has their own `Renderer` which can store lots of different types of Sprites and switch between them on the fly.
+`AXSprite` is an abstract class that controls the drawing code. Each `AXEntity` has their own `AXRenderer` which can store lots of different types of Sprites and switch between them on the fly.
 
 You don't have to worry about this, unless you want to, you just have to create sprites, attach them and swap between them to fit your own game!
 
-## StaticSprite
+## AXStaticSprite
 
-`StaticSprite` is a type of `Sprite` that's applied to an `Entity` to give it a texture, this can be used for when your character is standing still for example.
+`AXStaticSprite` is a type of `AXSprite` that's applied to an `AXEntity` to give it a texture, this can be used for when your character is standing still for example.
 
-To create and attach a `StaticSprite` to an `Entity` follow below in your `Core::setup` method:
+To create and attach a `AXStaticSprite` to an `AXEntity` before you call AXWindow::run.
 
 ```C++
-    StaticSprite* standingSprite = new StaticSprite("man_stand1", "man_stand1.png");
+    AXStaticSprite* standingSprite = new AXStaticSprite("man_stand1", "man_stand1.png");
     manEntity->getRenderer()->addSprite(standingSprite);
 ```
 
 A quick overview of what's happening here is as follows:
 
-- We then create a new `StaticSprite` with the name "man_stand1" and a filename "man_stand1.png"
+- We then create a new `AXStaticSprite` with the name "man_stand1" and a filename "man_stand1.png"
 
-- We can now add the `StaticSprite` to a predefined `Entity`'s Renderer. This `Sprite` will now be drawn in place of a rectangle.
+- We can now add the `AXStaticSprite` to a predefined `AXEntity`'s renderer. This `Sprite` will now be drawn in place of a rectangle.
 
 To see how to swap which sprite is being displayed, see Swapping Sprites.
 
-## AnimatedSprite
+## AXAnimatedSprite
 
-`AnimatedSprite` is a type of `Sprite` that's applied to an `Entity` to give it an animation. An animation is simply a cycle of slightly differing images being shown at such speed that it tricks our brain to see motion.
+`AXAnimatedSprite` is a type of `AXSprite` that's applied to an `AXEntity` to give it an animation. An animation is simply a cycle of slightly differing images being shown at such speed that it tricks our brain to see motion.
 
-To create and attach an `AnimatedSprite` to an `Entity` follow below where you setup scenes:
+To create and attach an `AXAnimatedSprite` to an `AXEntity` follow below where you setup scenes:
 
 ```C++
-    AnimatedSprite* runningSprite = new AnimatedSprite("man_run_right", 5);
+    AXAnimatedSprite* runningSprite = new AXAnimatedSprite("man_run_right", 5);
     runningSprite->addTexture("man_run_right1.png");
     runningSprite->addTexture("man_run_right2.png");
     runningSprite->addTexture("man_run_right3.png");
@@ -44,30 +44,30 @@ To create and attach an `AnimatedSprite` to an `Entity` follow below where you s
 
 Let's go through what's happening here.
 
-- We create an `AnimatedSprite` with a name of "man_run_right" and `frameLength` of 5.
+- We create an `AXAnimatedSprite` with a name of "man_run_right" and `frameLength` of 5.
 
 - The `frameLength` defines how many frames each texture will be shown for.
 
 - We then add 4 textures to the `runningSprite`, they are shown in the order they are added.
 
-- We now add the Sprite to the `manEntity`.
+- We now add the `AXSprite` to the `manEntity`.
 
 When the game runs, you'll see the renderer cycling through the 4 textures we've added.
 
-You'll notice it will loop continuously and will have "replaced" any previous sprites we've added to this Entity.
+You'll notice it will loop continuously and will have "replaced" any previous sprites we've added to this AXEntity.
 
 ## Swapping Sprites
 
-Once you've added a few sprites you'll probably want to change which ones are being shown at certain times in your game. We'll use the two example Sprites we've made further up this page.
+Once you've added a few sprites you'll probably want to change which ones are being shown at certain times in your game. We'll use the two example AXSprites we've made further up this page.
 
-To swap between Sprites during runtime we need to place the code in a `Component` and remember the name we gave them. By using the name we don't have to hold onto instances of each Sprite (imagine if you have 20+), but just remember their names.
+To swap between AXSprites during runtime we need to place the code in a `AXComponent` and remember the name we gave them. By using the name we don't have to hold onto instances of each Sprite (imagine if you have 20+), but just remember their names.
 
-Let's say we want to show the `runningSprite` when we press Right and the `standingSprite` when we're not. Note that the order you added the `Sprites` to the `Entity` does not matter.
+Let's say we want to show the `runningSprite` when we press Right and the `standingSprite` when we're not. Note that the order you added the `AXSprites` to the `AXEntity` does not matter.
 
-Inside of the `update` method of a `Component` that's attached to an `Entity` that has both of these sprites we can put the following code:
+Inside of the `update` method of a `AXComponent` that's attached to an `AXEntity` that has both of these sprites we can put the following code:
 
 ```C++
-    if(Input::getValue("RIGHT")){
+    if(AXInput::getValue("RIGHT")){
     owner->getRenderer()->setSprite("man_run_right");
     }else{
     owner->getRenderer()->setSprite("man_stand1");
@@ -78,6 +78,6 @@ Let's go over what's happening.
 
 - We check if the Right arrow key is being pressed.
 
-- If it is, we set the current sprite to "man_run_right". The `AnimatedSprite` we created earlier in the setup.
+- If it is, we set the current sprite to "man_run_right". The `AXAnimatedSprite` we created earlier in the setup.
 
-- If it's not, we set the current sprite to "man_stand1". The `StaticSprite` we created earlier in setup.
+- If it's not, we set the current sprite to "man_stand1". The `AXStaticSprite` we created earlier in setup.

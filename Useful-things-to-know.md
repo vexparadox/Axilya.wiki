@@ -10,15 +10,15 @@ Using `AXWindow::getWidth()` and `AXWindow::getHeight()` to get the window width
 
 Using `AXWindow::getDisplayWidth()` and `AXWindow::getDisplayHeight()` to get the window width and height.
 
-### Getting other Entities in the same Scene
+### Getting other Entities in the same AXScene
 
-When inside a Component attached to an Entity you can access other Entities within the same Scene using their unique identifier.
+When inside a Component attached to an AXEntity you can access other Entities within the same AXScene using their unique identifier.
 
 ```C++
     getScene()->findEntity("name");
 ```
 
-This will return an Entity* if it exists.
+This will return an AXEntity* if it exists.
 
 ### Shutdown?
 
@@ -37,7 +37,7 @@ Mentioned throughout the wiki is usage of the `ResourceManager`, this is a speci
 Components where you'll be doing your programming will have a reference to the `ResourceManager`. To use it yourself:
 
 ```C++
-	ResourceManager* resourceManager = ResourceManger::getInstance();
+	AXResourceManager* resourceManager = AXResourceManger::getInstance();
     int textureID = resourceManager->addTexture("path.png");
 ```
 
@@ -45,6 +45,6 @@ It's reccomended that you `addTextures` before the game loop starts.
 
 Note that you cannot load in two images with the same name, this is by design. Once an image called `path.png` has been loaded, other requests to do so will return the already loaded textureID.
 
-`Tiles` and `Sprites` take textureIDs (and less preferably path names), returned by the addTexture() method. This will set what they will draw.
+`AXTile`s and `AXSprite`s take textureIDs (and less preferably path names), returned by the addTexture() method. This will set what they will draw.
 
-There are various ways to retrieve the data from the `ResourceManager` however these arn't designed for general use, it's better to allow the inbuilt components deal with the retrieval.
+There are various ways to retrieve the data from the `AXResourceManager` however these arn't designed for general use, it's better to allow the inbuilt components deal with the retrieval.

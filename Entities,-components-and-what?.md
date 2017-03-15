@@ -7,17 +7,17 @@ This is still all a bit in the air so hold on!
 
 # Scenes
 
-A `Scene` is a collection of `Entities` and a `World`. Worlds arn't currently fully implemented yet, but `Entities` will be explained further on.
+A `AXScene` is a collection of `AXEntities` and a `AXWorld`. Worlds arn't currently fully implemented yet, but `Entities` will be explained further on.
 
-Inside of each `Scene` is an update and draw loop that goes as follows. The `World` will be updated, then `Entities` (this updates their `Components`). Then the `World` will be drawn and then the `Entities`.
+Inside of each `AXScene` is an update and draw loop that goes as follows. The `AXWorld` will be updated, then `Entities` (this updates their `AXComponents`). Then the `AXWorld` will be drawn and then the `Entities`.
 
 To create a scene you simply need to:
 
 ```C++
-    Scene* s = new Scene();
+    AXScene* s = new AXScene();
 ```
 
-You must now make sure the `AXWindow` class knows about the `Scene` we've just created.
+You must now make sure the `AXWindow` class knows about the `AXScene` we've just created.
 
 ```C++
     AXWindow::setCurrentScene(s);
@@ -27,45 +27,45 @@ Note that the only scene Axilya will clean up when shutting down is the one you'
 
 # Entities
 
-Entity is a broad and philosophical term that basically means `a thing`.
+AXEntity is a broad and philosophical term that basically means `a thing`.
 
-In Axilya, each of these things have other mini-things attached to them, these are called `Components`. `Entities`, at creation, only contain a few simple `Components` like `Transform` and `Renderer`. We'll cover the `Renderer` when we talk about `Sprites`.
+In Axilya, each of these things have other mini-things attached to them, these are called `AXComponents`. `AXEntities`, at creation, only contain a few simple `AXComponents` like `AXTransform` and `AXRenderer`. We'll cover the `AXRenderer` when we talk about `AXSprites`.
 
-The `Transform` is automatically created for you when you make a new `Entity`.
+The `AXTransform` is automatically created for you when you make a new `AXEntity`.
 
-To manually make new `Entity` and add it to a `Scene`, follow below:
+To manually make new `AXEntity` and add it to a `AXScene`, follow below:
 
 ```C++
-    Entity* e = new Entity("name", 100, 100, 50, 50);
+    AXEntity* e = new AXEntity("name", 100, 100, 50, 50);
 ```
 
-We've created an `Entity` called "name" with and `x, y` coordinate of `100, 100` and a `width, height` of `50, 50`.
+We've created an `AXEntity` called "name" with and `x, y` coordinate of `100, 100` and a `width, height` of `50, 50`.
 
-Right now `e`, our entity, doesn't belong to `Scene` yet so nothing will change when you compile.
+Right now `e`, our entity, doesn't belong to `AXScene` yet so nothing will change when you compile.
 
 ```C++
     s->addEntity(e);
 ```
 
-Trusting that you've added the `Scene`'s update and draw to your loop you will now see a black rectangle on your screen!
+Trusting that you've added the `AXScene`'s update and draw to your loop you will now see a black rectangle on your screen!
 
 ## The GameMaster
 
-The `GameMaster` is an `Entity` that's given a special place in the scene, this means we can get instant access to it from anywhere!
+The `GameMaster` is an `AXEntity` that's given a special place in the scene, this means we can get instant access to it from anywhere!
 
 The point of a `GameMaster` is to do things like keep score, end the game, start new sequences etc...
 
 To create a `GameMaster` do as follows:
 
 ```C++
-    Entity* gameMaster = new Entity("game_master");
+    AXEntity* gameMaster = new AXEntity("game_master");
 ```
 
-This creates and `Entity` which has no transform information and the name "game_master". 
+This creates and `AXEntity` which has no transform information and the name "game_master". 
 
-Note that making `Entities` like this will set it's draw type to NONE. This doesn't matter for the `GameMaster` as it's never drawn.
+Note that making `AXEntity`s like this will set it's draw type to NONE. This doesn't matter for the `GameMaster` as it's never drawn.
 
-We can now add this to the `Scene`:
+We can now add this to the `AXScene`:
 
 ```C++
     s->setGameMaster(gameMaster);
@@ -77,30 +77,30 @@ The gameMaster is now set! You can access it like so:
     s->getGameMaster();
 ```
 
-It's reccomended you add some `Components` to the `GameMaster` that help control the game flow, see the tutorials or example code in the repository.
+It's reccomended you add some `AXComponents` to the `GameMaster` that help control the game flow, see the tutorials or example code in the repository.
 
 ## Instantiating
 
-You may want to create `Entities` during the game's "runtime". Shooting bullets is a good example of this. 
+You may want to create `AXEntity`s during the game's "runtime". Shooting bullets is a good example of this. 
 
-Currently you can create copies of `Entities` in the `Scene`, soon there will be a `PrefabManager`. This will allow the creation of Entities in a pure data sense, this means you can pre-make a `Entity` with all the "Bullet" components attached and dispatch them during the game.
+Currently you can create copies of `Entities` in the `AXScene`, soon there will be a `PrefabManager`. This will allow the creation of Entities in a pure data sense, this means you can pre-make a `AXEntity` with all the "Bullet" components attached and dispatch them during the game.
 
-Instantiating from an Entity or Prefab means it's `Components`, `Renderer`, and `active` status are copied. 
+Instantiating from an AXEntity or Prefab means it's `Components`, `Renderer`, and `active` status are copied. 
 
 Note that when `Components` are copied, the state of their data isn't copied. They act like new.
 
 You can implement a "deep copy" of the `Component` by implementing your own `clone()` method. See `RigidBody.cpp/hpp` in `/src/` for an example of this.
 
 
-### From Entity
+### From AXEntity
 
 Instantiating from within a `Component`:
 
 ```C++
-    Entity* copy = getScene()->instantiate("copy_name", owner);
+    AXEntity* copy = getScene()->instantiate("copy_name", owner);
 ```
 
-This will create a copy of the `Entity` this `Component` is attached to with the name "copy_name" and place it into the scene the `owner` is in.
+This will create a copy of the `AXEntity` this `Component` is attached to with the name "copy_name" and place it into the scene the `owner` is in.
 
 This works best with objects that randomly move, particles for example.
 
@@ -112,20 +112,20 @@ Instantiating during setup:
 
 This will create a copy of `otherEntity` with an `x, y` of `30, 30` and `width, height` of `50, 50` and place it into `scene`.
 
-### From Prefab Manager
+### From AXPrefabManager
 
-The `PrefabManager` is a system for saving `Entity Data` to a string. This means the `Entity` is acting like a template or what we call a `Prefab`.
+The `AXPrefabManager` is a system for saving `AXEntity Data` to a string. This means the `AXEntity` is acting like a template or what we call a `Prefab`.
 
 It's reccomended you load the `Prefabs` during the Setup phase.
 
 ```C++
-    PrefabManager* prefabManager = PrefabManager::getInstance();
-    Entity* entityPointer = new Entity("my_prefab", 50, 50, 100, 100);
-    entityPointer->addCollider(new BoxCollider());
+    AXPrefabManager* prefabManager = AXPrefabManager::getInstance();
+    AXEntity* entityPointer = new AXEntity("my_prefab", 50, 50, 100, 100);
+    entityPointer->addCollider(new AXBoxCollider());
     prefabManager->addPrefab(entityPointer);
 ```
 
-The `PrefabManager` is now storing the data for use later. We can use the following to get the `Prefab` and Instantiate it.
+The `AXPrefabManager` is now storing the data for use later. We can use the following to get the `Prefab` and Instantiate it.
 
 ```C++
     scene->instantiate("my_prefab_one", prefabManager->getPrefab("my_prefab"));
@@ -135,29 +135,29 @@ You'll now see a copy of the "my_prefab" in your scene!
 
 # Components
 
-A `Component`, by definition, is a part or element of a larger whole and in closedFrameworks they work in a similar way. Each `Entity` holds a set of `Components` that each do different things each update loop. Some are preset and pre-defined like `Transform` or `RigidBody` but it's easy to create your own!
+A `AXComponent`, by definition, is a part or element of a larger whole and in closedFrameworks they work in a similar way. Each `AXEntity` holds a set of `Components` that each do different things each update loop. Some are preset and pre-defined like `AXTransform` or `AXRigidBody` but it's easy to create your own!
 
 An example of creating your own can be seen in `Examples/BasicComponent/`. To define your own component you can set them up as follows:
 
 ```C++
     #include <Axilya/AXMain.h>
-    class myComponent : public CustomComponent<myComponent>{
+    class myComponent : public AXCustomComponent<myComponent>{
     public:
     void start(); // Use to setup variables
     void update(); // called every frame, use for logic
 
     //These methods are only called if the owner has a Collider
-    void onCollision(Entity* e, int direction); // called when another Entity collides with this
+    void onCollision(AXEntity* e, int direction); // called when another AXEntity collides with this
     //or if the direction isn't important
-    void onCollision(Entity* e);
-    void onClick(int mouseButton); // called when the Entity is clicked on
-    void onHover(); // called when the Entity is hovered over
+    void onCollision(AXEntity* e);
+    void onClick(int mouseButton); // called when the AXEntity is clicked on
+    void onHover(); // called when the AXEntity is hovered over
     };
 ```
 
 This is your class decleration. You can put your Component's instructions in the `void update()` definition.
 
-Note that you don't have to implement all of the virtual methods `Component` gives you.
+Note that you don't have to implement all of the virtual methods `AXComponent` gives you.
 
 ```C++
     void myComponent::update(){
@@ -165,9 +165,9 @@ Note that you don't have to implement all of the virtual methods `Component` giv
     }
 ```
 
-The above will access the Component's owner, then the default made Transform component, then the position stored inside it and increase the x value by 5. (Note that it's not recomended to move entities this way, see the `moveEntity` method)
+The above will access the AXComponent's owner, then the default made AXTransform component, then the position stored inside it and increase the x value by 5. (Note that it's not recomended to move entities this way, see the `moveEntity` method)
 
-`owner` is the Entity that the Component belongs to. Components can store any data and have any methods you like, but only `update()` will be called by the Scene.
+`owner` is the AXEntity that the AXComponent belongs to. AXComponents can store any data and have any methods you like, but only `update()` will be called by the AXScene.
 
 There are many useful things you can access inside of a Component. You can get other Components attached to the owner
 
@@ -177,13 +177,13 @@ There are many useful things you can access inside of a Component. You can get o
 
 This will return a pointer to the OtherComponent that's attached to the `owner`, or it will return `nullptr` if it can't be found.
 
-You can also get other Entities which are in the same Scene as your Component's `owner` using the name you've given them.
+You can also get other `AXEntity`s which are in the same `AXScene` as your AXComponent's `owner` using the name you've given them.
 
 ```C++
     getScene()->findEntity("OtherEntitiesName");
 ```
 
-This will return a pointer to the Entity with the given name if it exists.
+This will return a pointer to the AXEntity with the given name if it exists.
 
 You can tag these things together!
 
@@ -191,9 +191,9 @@ You can tag these things together!
     getScene()->findEntity("OtherEntitiesName")->getComponent<OtherComponent>();
 ```
 
-This will return a pointer to the OtherComponent that's attached to the Entity with the name "OtherEntitiesName"
+This will return a pointer to the OtherComponent that's attached to the AXEntity with the name "OtherEntitiesName"
 
-To add a custom Component to an Entity can use:
+To add a custom `AXComponent` to an `AXEntity` can use:
 
 ```C++
     e->addComponent(new myComponent());
@@ -201,30 +201,30 @@ To add a custom Component to an Entity can use:
 
 ## Pre-made Components
 
-### Transform
+### AXTransform
 
-This Component, as previously mentioned, is automatically attached to every Entity that is made. It contains the position and size of the Entity it is attached to.
+This `AXComponent`, as previously mentioned, is automatically attached to every `AXEntity` that is made. It contains the position and size of the `AXEntity` it is attached to.
 
 ```C++
     e->getTransform()->getPos();
     e->getTransform()->getSize();
 ```
 
-These two methods return `Math::Vector2D` objects.
+These two methods return `AXVector2D` objects.
 
-You can get access to the Transform from an Entity using:
+You can get access to the `AXTransform` from an `AXEntity` using:
 
 ```C++
     e->getTransform();
 ```
 
-You don't need to worry about creating your own Transform objects.
+You don't need to worry about creating your own `AXTransform` objects.
 
-### RigidBody
+### AXRigidBody
 
-`RigidBody` is the `Component` that makes `Entities` interact in the scene. They give `Entities` mass and apply physics to them, also if it has a `Collider` attached it will take that into consideration.
+`AXRigidBody` is the `AXComponent` that makes `AXEntity`s interact in the scene. They give `AXEntity`s mass and apply physics to them, also if it has a `AXCollider` attached it will take that into consideration.
 
-To add a `RigidBody` to an `Entity` you can do the following where `e` is a predefined `Entity`:
+To add a `AXRigidBody` to an `AXEntity` you can do the following where `e` is a predefined `AXEntity`:
 
 ```C++
     e->addRigidBody(bool gravity);
@@ -233,44 +233,44 @@ To add a `RigidBody` to an `Entity` you can do the following where `e` is a pred
 OR
 
 ```C++
-    e->addRigidBody(new RigidBody());
+    e->addRigidBody(new AXRigidBody());
 ```
 
-The RigidBody object takes a bool, this is simply whether gravity will be applied or not. You can change this after construction.
+The `AXRigidBody` object takes a bool, this is simply whether gravity will be applied or not. You can change this after construction.
 
 ```C++
     e->getRigidBody()->setGravity(bool g);
 ```
 
-You can get the RigidBody from an Entity using:
+You can get the `AXRigidBody` from an `AXEntity` using:
 
 ```C++
     e->getRigidBody();
 ```
 
-RigidBodies also have methods that allow the user manipulate the object, this is reccomended in comparison to just changing Transform values.
+AXRigidBodies also have methods that allow the user manipulate the object, this is reccomended in comparison to just changing Transform values.
 
 ```C++
     e->getRigidBody()->addForce(4, 4);
     e->getRigidBody()->addForce(Math::Vector2D(4, 4));
 ```
 
-These will apply a velocity to the Entity whilst still applying physics.
+These will apply a velocity to the `AXEntity` whilst still applying physics.
 
-### Box Collider
+### AXBoxCollider
 
-This is a `Collider`, it's used by `RigidBody` to check when the `Entity` moves but will also act as a barrier without.
+This is a `AXCollider`, it's used by `AXRigidBody` to check when the `AXEntity` moves but will also act as a barrier without.
 
-To add a `Collider` to an `Entity` do the following:
+To add a `AXCollider` to an `AXEntity` do the following:
 
 ```C++
-    e->addCollider(new BoxCollider());
+    e->addCollider(new AXBoxCollider());
 ```
 
-`Entities` can only have one `Collider` at a time, to get the current `Collider` attached use:
+`AXEntity`s can only have one `AXCollider` at a time, to get the current `AXCollider` attached use:
 
 ```C++
     e->getCollider();
 ```
 
-`Colliders` have no special methods, they are used by other `Components`.
+`AXColliders` have no special methods, they are used by other `AXComponents`.
