@@ -9,7 +9,7 @@ This is still all a bit in the air so hold on!
 
 A `AXScene` is a collection of `AXEntities` and a `AXWorld`. Worlds arn't currently fully implemented yet, but `Entities` will be explained further on.
 
-Inside of each `AXScene` is an update and draw loop that goes as follows. The `AXWorld` will be updated, then `Entities` (this updates their `AXComponents`). Then the `AXWorld` will be drawn and then the `Entities`.
+Inside of each `AXScene` is an update and draw loop that goes as follows. The `AXWorld` will be updated, then `AXEntity`s (this updates their `AXComponents`). Then the `AXWorld` will be drawn and then the `AXEntity`s.
 
 To create a scene you simply need to:
 

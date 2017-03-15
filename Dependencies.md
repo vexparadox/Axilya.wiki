@@ -19,15 +19,7 @@ https://www.libsdl.org/projects/SDL_ttf/
 And copy to the /Library/Frameworks/ folder on your machine.
 
 ## Linux (Ubuntu):
-Although only tested on Ubuntu based systems this should work regardless.
-
-Use the make command to install SDL2.0.5 and SDL_TTF
-
-```Shell
-	sudo make sdl
-```
-
-OR
+The makefile doesn't support the install of SDL on Linux, this is mainly because the source files are large and most users would prefer to install manually.
 
 To install SDL2.0.5 manually, download the tarball from the [website](https://www.libsdl.org/download-2.0.php) and install.
 
@@ -36,9 +28,12 @@ To install SDL2.0.5 manually, download the tarball from the [website](https://ww
 	tar -xzvf sdl2.tar.gz
 	cd SDL2-2.0.5
 	./configure
-	make install
+	sudo make install
 ```
-You can replicate these commands for SDL_TTF at https://www.libsdl.org/projects/SDL_ttf/
+You can replicate these commands for:
+
+* SDL_TTF at https://www.libsdl.org/projects/SDL_ttf/
+* SDL_mixer at https://www.libsdl.org/projects/SDL_mixer/
 
 Note the commands above may not work 1:1 on your machine, copy and paste at your own risk!
 
