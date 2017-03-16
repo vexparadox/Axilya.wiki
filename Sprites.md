@@ -15,15 +15,15 @@ You don't have to worry about this, unless you want to, you just have to create 
 To create and attach a `AXStaticSprite` to an `AXEntity` before you call AXWindow::run.
 
 ```C++
-    AXStaticSprite* standingSprite = new AXStaticSprite("man_stand1", "man_stand1.png");
-    manEntity->getRenderer()->addSprite(standingSprite);
+    AXStaticSprite* standingSprite = new AXStaticSprite("man_stand1.png");
+    manEntity->getRenderer()->addSprite(standingSprite, "man_stand1");
 ```
 
 A quick overview of what's happening here is as follows:
 
-- We then create a new `AXStaticSprite` with the name "man_stand1" and a filename "man_stand1.png"
+- We then create a new `AXStaticSprite` with the filename "man_stand1.png"
 
-- We can now add the `AXStaticSprite` to a predefined `AXEntity`'s renderer. This `Sprite` will now be drawn in place of a rectangle.
+- We can now add the `AXStaticSprite` to a predefined `AXEntity`'s renderer with the name "man_stand1". This `Sprite` will now be drawn in place of a rectangle.
 
 To see how to swap which sprite is being displayed, see Swapping Sprites.
 
@@ -34,23 +34,23 @@ To see how to swap which sprite is being displayed, see Swapping Sprites.
 To create and attach an `AXAnimatedSprite` to an `AXEntity` follow below where you setup scenes:
 
 ```C++
-    AXAnimatedSprite* runningSprite = new AXAnimatedSprite("man_run_right", 5);
+    AXAnimatedSprite* runningSprite = new AXAnimatedSprite(5);
     runningSprite->addTexture("man_run_right1.png");
     runningSprite->addTexture("man_run_right2.png");
     runningSprite->addTexture("man_run_right3.png");
     runningSprite->addTexture("man_run_right4.png");
-    manEntity->getRenderer()->addSprite(runningSprite);
+    manEntity->getRenderer()->addSprite(runningSprite, "man_run_right");
 ```
 
 Let's go through what's happening here.
 
-- We create an `AXAnimatedSprite` with a name of "man_run_right" and `frameLength` of 5.
+- We create an `AXAnimatedSprite` with a `frameLength` of 5.
 
 - The `frameLength` defines how many frames each texture will be shown for.
 
 - We then add 4 textures to the `runningSprite`, they are shown in the order they are added.
 
-- We now add the `AXSprite` to the `manEntity`.
+- We now add the `AXSprite` to the `manEntity` with the name `man_run_right`.
 
 When the game runs, you'll see the renderer cycling through the 4 textures we've added.
 

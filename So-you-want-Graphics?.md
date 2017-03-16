@@ -106,7 +106,8 @@ These allows you to draw any shape you please!
 * A std::vector of Vectors, each one is a point on the polygon
 
 # AXTextures
-Probably the most useful drawing tool in Axilya. To draw an image you must have an `AXTexture` object and a ".png" file in the data/ folder. 
+Probably the most useful drawing tool in Axilya. To draw an image you must have an `AXTexture` object and a ".png" file in the data/ folder. If you want to attach `AXTextures`
+ to an `AXEntity` see `AXSprites`
 
 ```C++
 	AXTexture tex;
