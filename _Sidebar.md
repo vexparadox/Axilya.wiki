@@ -8,6 +8,8 @@ A brief overview of how to get going
 An explanation of what ECS is and how to use it
 ### [Sprites and animations](https://github.com/vexparadox/Axilya/wiki/Sprites)
 How to add Sprites and Animations to Entities
+### [Audio](https://github.com/vexparadox/Axilya/wiki/Audio)
+How to load and play audio files
 ### [User Input](https://github.com/vexparadox/Axilya/wiki/User-Inputs)
 How to get the status of the Keyboard and Mouse
 ### [So you want Graphics?](https://github.com/vexparadox/Axilya/wiki/So-you-want-Graphics%3F)
