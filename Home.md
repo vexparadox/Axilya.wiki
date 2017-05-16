@@ -1,3 +1,3 @@
-# The Axilya wiki has moved!
+The Axilya wiki has moved!
 
-## It's now located [http://axilya.com/wiki here].
+It's now located [here](http://axilya.com/wiki).
